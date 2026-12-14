@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>الاختبار والتقييم | منصة تمايز</title>
+  <script>(function(){try{var t=localStorage.getItem('tamayuz_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main class="main-content">
+    <div class="container quiz-shell">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+        <div>
+          <span class="badge badge-amber" id="quiz-badge">تقييم الوحدة الثانية</span>
+          <h1 id="quiz-title" style="margin:6px 0 0; font-size:1.65rem; color:var(--teal-dark);">الاختبار القصير للوحدة الثانية</h1>
+          <p id="quiz-sub" style="margin:4px 0 0; color:var(--text-muted); font-size:0.94rem;">اجتياز الاختبار بنسبة 70% فأكثر يفتح الوحدة التالية تلقائياً.</p>
+        </div>
+        <span class="badge badge-mint" style="font-size:0.9rem; padding:8px 16px;">درجة النجاح: 70%</span>
+      </div>
+
+      <div id="quiz-container">
+        <form id="quiz-form"></form>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:22px; flex-wrap:wrap; gap:12px;">
+          <a href="dashboard.html" class="btn btn-outline">العودة لمسار الدورة</a>
+          <button type="button" id="submit-quiz" class="btn btn-primary btn-lg">اعتماد الإجابات وعرض النتيجة</button>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <section class="card" id="result-card" style="display:none; text-align:center; padding:38px 28px;"></section>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const isFinal = params.get('mode') === 'final';
+    Tamayuz.renderChrome(isFinal ? 'final' : 'quiz');
+
+    const UNIT2_QUESTIONS = [
+      {
+        q: '1. أي من المصطلحات التالية يشير إلى صعوبة الكتابة اليدوية وتشكيل الحروف وتنظيم الأفكار كتابياً؟',
+        options: ['عسر القراءة (Dyslexia)', 'عسر الكتابة (Dysgraphia)', 'عسر الحساب (Dyscalculia)', 'اضطراب الطلاقة (Stuttering)'],
+        answer: 1
+      },
+      {
+        q: '2. في نموذج "ليفيلت" (Levelt) لإنتاج الكلام، ما هي المرحلة الأولى؟',
+        options: ['التنفيذ الحركي (Articulation)', 'الترميز الصوتي', 'تكوين الفكرة (Conceptualization)', 'إعادة الصياغة'],
+        answer: 2
+      },
+      {
+        q: '3. يشير نظام (1-3-6) في مجال الطلاب الصم وضعاف السمع إلى:',
+        options: [
+          'مراحل التشخيص المبكر والتدخل (فحص قبل شهر، تشخيص قبل 3 أشهر، تدخل قبل 6 أشهر).',
+          'عدد ساعات الدراسة اليومية للطالب الأصم.',
+          'مستويات الإعاقة البصرية القانونية.',
+          'أنماط اضطراب طيف التوحد.'
+        ],
+        answer: 0
+      },
+      {
+        q: '4. ما الذي يميز السلوكيات الداخلية (Internalizing Behaviors) في الاضطراب الانفعالي والسلوكي (EBD)؟',
+        options: [
+          'العدوان والتخريب ومخالفة القواعد.',
+          'القلق والاكتئاب والانسحاب الاجتماعي، وهي أصعب في الملاحظة رغم خطورتها.',
+          'كثرة الحركة والتململ في المقعد.',
+          'اضطراب نطق الأصوات الكلامية.'
+        ],
+        answer: 1
+      }
+    ];
+
+    const FINAL_QUESTIONS = [
+      {
+        q: '1. أي من العبارات التالية تصف صعوبات التعلم (Learning Disabilities) بشكل علمي دقيق؟',
+        options: [
+          'تنتج دائماً عن انخفاض مستوى الذكاء العام لدى الطالب.',
+          'اضطرابات ذات طبيعة عصبية تؤثر في معالجة المعلومات رغم متوسط أو ارتفاع الذكاء.',
+          'تحدث حصراً بسبب ضعف السمع أو البصر.',
+          'تختفي تلقائياً عند بلوغ المرحلة الثانوية.'
+        ],
+        answer: 1
+      },
+      {
+        q: '2. في نموذج الاستجابة للتدخل (RTI)، ما المقصود بالمستوى الثاني (Tier 2)؟',
+        options: [
+          'التعليم الأساسي العام لجميع طلاب الفصل.',
+          'التدخل الإضافي المركّز ضمن مجموعات صغيرة للطلاب المتعثرين.',
+          'التحويل الفوري لمدرسة تربية خاصة منفصلة.',
+          'الاستغناء عن التقييم المستمر.'
+        ],
+        answer: 1
+      },
+      {
+        q: '3. وفق الدليل التشخيصي DSM-5، ما الحد الأدنى لمدة استمرار أعراض اضطراب ADHD لتشخيصه؟',
+        options: ['شهر واحد على الأقل', 'ثلاثة أشهر على الأقل', 'ستة أشهر على الأقل في بيئتين أو أكثر', 'سنتان متتاليتان'],
+        answer: 2
+      },
+      {
+        q: '4. ماذا أثبتت الدراسات حول استخدام وسائل التواصل المعزز والبديل (AAC) مع الأطفال؟',
+        options: [
+          'تؤخر تطور الكلام وتجعل الطفل يعتمد عليها كلياً.',
+          'لا تعيق تطور الكلام، بل تدعمه وتحفزه.',
+          'تُستخدم فقط مع البالغين بعد سن 18 عاماً.',
+          'تقتصر على لغة الإشارة فقط.'
+        ],
+        answer: 1
+      },
+      {
+        q: '5. ما الهدف الأساسي من التقييم الوظيفي للسلوك (FBA) لدى الطلبة ذوي الاضطرابات السلوكية؟',
+        options: [
+          'تحديد السوابق والنتائج المعززة للسلوك لتصميم سلوك بديل مناسب.',
+          'تطبيق العقاب الفوري لمنع تكرار السلوك.',
+          'قياس معامل الذكاء اللفظي فقط.',
+          'فصل الطالب عن الأنشطة الصفية.'
+        ],
+        answer: 0
+      }
+    ];
+
+    const QUESTIONS = isFinal ? FINAL_QUESTIONS : UNIT2_QUESTIONS;
+
+    if (isFinal) {
+      document.getElementById('quiz-badge').textContent = 'الاختبار النهائي / البعدي (مماثل للقبلي)';
+      document.getElementById('quiz-title').textContent = 'الاختبار النهائي لقياس الأثر التدريبي';
+      document.getElementById('quiz-sub').textContent = 'اجتياز هذا الاختبار بنسبة 70% فأكثر يُسجّل نتيجتك البعدية في الدراسة ويُصدر شهادة إتمام الدورة.';
+    }
+
+    const formEl = document.getElementById('quiz-form');
+    formEl.innerHTML = QUESTIONS.map((item, idx) => `
+      <div class="question-card">
+        <span class="badge badge-mint">سؤال ${idx + 1} من ${QUESTIONS.length}</span>
+        <h3>${item.q}</h3>
+        ${item.options.map((opt, oIdx) => `
+          <label class="option-label">
+            <input type="radio" name="q${idx}" value="${oIdx}">
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+    `).join('');
+
+    formEl.addEventListener('change', (e) => {
+      if (e.target.type === 'radio') {
+        formEl.querySelectorAll(`input[name="${e.target.name}"]`).forEach(inp => {
+          inp.closest('.option-label').classList.toggle('selected', inp.checked);
+        });
+      }
+    });
+
+    document.getElementById('submit-quiz').addEventListener('click', () => {
+      let correct = 0;
+      let unanswered = 0;
+      QUESTIONS.forEach((item, idx) => {
+        const chosen = formEl.querySelector(`input[name="q${idx}"]:checked`);
+        if (!chosen) unanswered++;
+        else if (Number(chosen.value) === item.answer) correct++;
+      });
+
+      if (unanswered > 0) {
+        Tamayuz.toast(`يرجى الإجابة على جميع الأسئلة (متبقي ${unanswered})`);
+        return;
+      }
+
+      const pct = Math.round((correct / QUESTIONS.length) * 100);
+      const passed = pct >= 70;
+      const s = Tamayuz.getState();
+
+      if (passed) {
+        if (isFinal) {
+          Tamayuz.saveState({ preTestDone: true, unit2QuizPassed: true, finalExamPassed: true, postScore: pct });
+        } else {
+          Tamayuz.saveState({ preTestDone: true, unit2QuizPassed: true, unit2QuizScore: pct });
+        }
+      }
+
+      document.getElementById('quiz-container').style.display = 'none';
+      const resultEl = document.getElementById('result-card');
+      resultEl.style.display = 'block';
+
+      const preComparison = (isFinal && s.preScore !== null)
+        ? `<div class="card card-mint" style="max-width:480px; margin:0 auto 22px; padding:16px 20px;">
+             <strong>مقارنة أثر التدريب (القبلي مقابل البعدي):</strong>
+             <div style="display:flex; justify-content:center; gap:24px; margin-top:8px;">
+               <div><span class="stat-label">القبلي</span><strong style="font-size:1.3rem; color:var(--text-muted);">${s.preScore}%</strong></div>
+               <div style="font-size:1.4rem; color:var(--teal-dark);">←</div>
+               <div><span class="stat-label">البعدي</span><strong style="font-size:1.3rem; color:var(--success);">${pct}%</strong></div>
+             </div>
+           </div>`
+        : '';
+
+      resultEl.innerHTML = `
+        <div class="score-ring" style="--pct:${pct}%; background:conic-gradient(${passed ? 'var(--success)' : 'var(--danger)'} ${pct}%, var(--ring-track) 0);" data-label="${pct}%"></div>
+        <span class="badge ${passed ? 'badge-success' : 'badge-danger'}">${passed ? 'مبروك! تم الاجتياز بنجاح' : 'لم يتم الوصول لنسبة الاجتياز (70%)'}</span>
+        <h2 style="margin:10px 0 8px; color:var(--teal-dark);">
+          ${passed
+            ? (isFinal ? 'أتممتِ جميع متطلبات البرنامج — شهادتك جاهزة الآن!' : 'أحسنتِ! تم فتح الوحدة الثالثة والاختبار النهائي')
+            : 'يمكنك مراجعة المحاور والمحاولة مجدداً'}
+        </h2>
+        <p style="color:var(--text-body); margin:0 auto 22px; max-width:520px;">
+          أجبتِ بشكل صحيح على <strong>${correct} من ${QUESTIONS.length}</strong> أسئلة.
+        </p>
+        ${preComparison}
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          ${passed
+            ? (isFinal
+                ? `<a href="certificate.html" class="btn btn-amber btn-lg">عرض وتحميل شهادة الإتمام</a>
+                   <a href="researcher.html" class="btn btn-outline btn-lg">معاينة النتيجة في لوحة الباحث</a>`
+                : `<a href="dashboard.html" class="btn btn-primary btn-lg">العودة لمسار الدورة (تم فتح التالي)</a>
+                   <a href="quiz.html?mode=final" class="btn btn-amber btn-lg">الانتقال للاختبار النهائي</a>`)
+            : `<button type="button" class="btn btn-primary btn-lg" onclick="window.location.reload()">إعادة المحاولة</button>
+               <a href="lesson.html?topic=ld" class="btn btn-outline btn-lg">مراجعة المحور</a>`}
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>المحور التفاعلي: صعوبات التعلم | منصة تمايز</title>
+  <script>(function(){try{var t=localStorage.getItem('tamayuz_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="reading-progress-bar" aria-label="تقدم قراءة المحور">
+    <div class="reading-progress-fill" id="reading-progress-fill"></div>
+  </div>
+  <div id="app-header"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="lesson-layout" id="lesson-layout">
+        <!-- Right Sidebar: Course Outline -->
+        <aside class="unit-sidebar lesson-aside" aria-label="محاور الوحدة الثانية">
+          <div class="sidebar-title">
+            <h3>الوحدة الثانية</h3>
+            <a href="unit.html" style="font-size:0.8rem; color:var(--teal-main); font-weight:700;">نظرة عامة</a>
+          </div>
+          <ul class="lesson-stepper" id="lesson-outline"></ul>
+        </aside>
+
+        <!-- Main Interactive Lesson Canvas -->
+        <article class="lesson-canvas">
+          <div class="lesson-topbar" style="padding-bottom:14px; margin-bottom:0; border-bottom:none;">
+            <div>
+              <span class="badge badge-mint" id="lesson-badge">الوحدة الثانية • المحور 1 من 8</span>
+              <h1 id="lesson-title" style="margin:6px 0 0; font-size:1.65rem; color:var(--teal-dark);">صعوبات التعلم (Learning Disabilities)</h1>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" id="theater-toggle">وضع التركيز الكامل</button>
+              <a href="quiz.html?mode=unit2" class="btn btn-amber btn-sm">اختبار الوحدة</a>
+            </div>
+          </div>
+
+          <!-- LESSON 1: Learning Disabilities (Real Unit 2 Content) -->
+          <div id="topic-ld">
+            <nav class="lesson-jump-bar" id="ld-jump-bar" aria-label="التنقل السريع داخل المحور">
+              <a href="#sec-video" class="jump-pill active">🎬 الفيديو</a>
+              <a href="#sec-concept" class="jump-pill">1. المفهوم</a>
+              <a href="#sec-causes" class="jump-pill">2. الأسباب</a>
+              <a href="#sec-traits" class="jump-pill">3. الخصائص</a>
+              <a href="#sec-types" class="jump-pill">4. الأنواع</a>
+              <a href="#sec-rti" class="jump-pill">5. التقييم وRTI</a>
+              <a href="#sec-stages" class="jump-pill">6. المراحل العمرية</a>
+              <a href="#sec-strategies" class="jump-pill">7. الاستراتيجيات</a>
+              <a href="#sec-check" class="jump-pill">✓ تحقق سريع</a>
+            </nav>
+
+            <!-- Embedded Cartoon Educational Video Player -->
+            <section class="video-player-card" id="sec-video" aria-label="الفيديو التعليمي التوضيحي لصعوبات التعلم">
+              <div class="video-player-header">
+                <div>
+                  <span class="badge badge-amber">فيديو كرتوني توضيحي • صعوبات التعلم</span>
+                  <h3 style="margin:6px 0 0; font-size:1.15rem;">كيف يختلف دماغ الطالب ذي صعوبات التعلم — وكيف نصنع الفارق بالصف؟</h3>
+                </div>
+                <span style="font-size:0.84rem; color:rgba(255,255,255,0.82); font-weight:700;">⏱ 0:21 • HD</span>
+              </div>
+
+              <div class="video-frame-wrap">
+                <video id="ld-video" controls preload="metadata" poster="assets/ld-poster.jpg" playsinline>
+                  <source src="assets/ld-explainer.mp4" type="video/mp4">
+                  متصفحك لا يدعم تشغيل الفيديو.
+                </video>
+              </div>
+
+              <div class="video-caption-bar" id="ld-caption" aria-live="polite">
+                💡 صعوبات التعلم ليست انخفاضاً في الذكاء، بل اختلاف في طريقة معالجة الدماغ للمعلومات.
+              </div>
+
+              <div class="video-chapters-interactive" role="group" aria-label="فصول الفيديو">
+                <button type="button" class="chapter-btn active" data-seek="0">00:00 اختلاف المعالجة لا الذكاء</button>
+                <button type="button" class="chapter-btn" data-seek="7">00:07 الدعم الصفي والوسائل البصرية</button>
+                <button type="button" class="chapter-btn" data-seek="14">00:14 لحظة الفهم والنجاح</button>
+              </div>
+            </section>
+
+            <!-- Concept + Key Stat Callout -->
+            <section class="lesson-section" id="sec-concept">
+              <h2>1. مفهوم صعوبات التعلم وتعريفها</h2>
+              <p style="color:var(--text-body);">
+                تُعرف صعوبات التعلم بأنها <strong>اضطرابات ذات طبيعة عصبية</strong> تؤثر في قدرة الدماغ على استقبال المعلومات ومعالجتها وتخزينها والاستجابة لها <span class="cite-pill">National Center for Learning Disabilities, 2007</span>. وتظهر في مشكلات فهم اللغة المنطوقة أو المكتوبة، أو إجراء العمليات الحسابية، أو الانتباه، أو تنسيق الحركات.
+              </p>
+              <p style="color:var(--text-body);">
+                وأكدت <strong>اللجنة الوطنية المشتركة لصعوبات التعلم</strong> (<span class="term-en">NJCLD</span>) أن هذه الصعوبات تشمل مجموعة غير متجانسة من الاضطرابات التي تظهر في صورة صعوبات ملحوظة في اكتساب مهارات الاستماع والتحدث والقراءة والكتابة والاستدلال والرياضيات، وقد تستمر طوال حياة الفرد وتتزامن مع إعاقات أخرى دون أن تكون ناتجة عنها بالضرورة <span class="cite-pill">NJCLD, 1990</span>.
+              </p>
+
+              <div class="stat-callout">
+                <div class="stat-callout-num">5% – 20%</div>
+                <div>
+                  <strong style="color:var(--teal-dark); display:block; margin-bottom:2px;">نسبة الانتشار وحقيقة علمية مهمة للمعلم:</strong>
+                  <span style="color:var(--text-body); font-size:0.93rem;">
+                    صعوبات التعلم <strong>لا تعني انخفاض مستوى الذكاء</strong>؛ إذ يمتلك الطلبة قدرات عقلية متوسطة أو أعلى من المتوسط، ولا تنتج عن إعاقات حسية أو عقلية، بل عن اختلافات في طريقة معالجة الدماغ للمعلومات.
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Interactive Causes Tabs -->
+            <section class="lesson-section" id="sec-causes">
+              <h2>2. الأسباب المتداخلة لصعوبات التعلم <span class="badge badge-mint" style="font-size:0.76rem;">عنصر تفاعلي</span></h2>
+              <p style="color:var(--text-muted); margin-top:-6px; font-size:0.9rem;">اضغطي على كل عامل لاستكشاف دوره وفق الأدبيات العلمية:</p>
+
+              <div class="tabs-bar" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="cause-neuro">العوامل العصبية</button>
+                <button type="button" class="tab-btn" data-tab="cause-gen">العوامل الوراثية</button>
+                <button type="button" class="tab-btn" data-tab="cause-birth">الحمل والولادة</button>
+                <button type="button" class="tab-btn" data-tab="cause-health">الإصابات المكتسبة</button>
+              </div>
+
+              <div class="tab-panel active" id="cause-neuro">
+                <strong style="color:var(--teal-dark);">العوامل العصبية (Neurological Factors):</strong>
+                <p style="margin:6px 0 0; color:var(--text-body);">اختلافات في بنية الدماغ أو وظائفه، وخاصة المناطق المسؤولة عن اللغة والذاكرة ومعالجة المعلومات (Fletcher et al., 2007).</p>
+              </div>
+              <div class="tab-panel" id="cause-gen">
+                <strong style="color:var(--teal-dark);">العوامل الوراثية (Genetic Factors):</strong>
+                <p style="margin:6px 0 0; color:var(--text-body);">وجود ارتباط وراثي واضح في صعوبات القراءة والتهجئة لدى الأسر ذات التاريخ المشابه (Hallgren, 1950; Pennington, 1995).</p>
+              </div>
+              <div class="tab-panel" id="cause-birth">
+                <strong style="color:var(--teal-dark);">عوامل فترة الحمل والولادة:</strong>
+                <p style="margin:6px 0 0; color:var(--text-body);">التعرض للكحول أو المواد الضارة أثناء الحمل، أو مضاعفات الولادة مثل نقص الأكسجين والولادة المبكرة <span class="cite-pill">Kartin et al., 2002; Stanton-Chapman et al., 2001</span>.</p>
+              </div>
+              <div class="tab-panel" id="cause-health">
+                <strong style="color:var(--teal-dark);">العوامل الصحية والإصابات المكتسبة:</strong>
+                <p style="margin:6px 0 0; color:var(--text-body);">إصابات الرأس والتهابات الجهاز العصبي التي تؤثر في القدرات المعرفية والتعلمية <span class="cite-pill">Anderson et al., 2000</span>.</p>
+              </div>
+            </section>
+
+            <!-- Characteristics of Students with LD (Section 2.3 from Unit 2 DOCX) -->
+            <section class="lesson-section" id="sec-traits">
+              <h2>3. خصائص الأفراد ذوي صعوبات التعلم</h2>
+              <p style="color:var(--text-muted); margin-top:-6px; font-size:0.9rem;">تتباين الخصائص من طالب لآخر، وأبرز السمات الشائعة التي يلاحظها المعلم:</p>
+              <div class="traits-grid">
+                <div class="trait-card">
+                  <h4>📚 الصعوبات الأكاديمية</h4>
+                  <p>ضعف القراءة، الكتابة، التهجئة، الحساب، والفهم القرائي.</p>
+                </div>
+                <div class="trait-card">
+                  <h4>🗣️ الصعوبات اللغوية</h4>
+                  <p>صعوبة التعبير الشفهي، فهم التعليمات، واستيعاب اللغة المنطوقة والمكتوبة.</p>
+                </div>
+                <div class="trait-card">
+                  <h4>🎯 مشكلات الانتباه والذاكرة</h4>
+                  <p>سهولة التشتت، صعوبة التركيز، وضعف تذكر المعلومات والتعليمات الحقائقية.</p>
+                </div>
+                <div class="trait-card">
+                  <h4>🧩 الصعوبات المعرفية وما وراء المعرفة</h4>
+                  <p>ضعف التخطيط، والتنظيم، ومراقبة الأداء وتقييم استراتيجيات التعلم <span class="cite-pill">Mercer et al., 2011</span>.</p>
+                </div>
+                <div class="trait-card">
+                  <h4>💛 الصعوبات الاجتماعية والانفعالية والسلوكية</h4>
+                  <p>انخفاض الثقة بالنفس، ضعف الدافعية، صعوبة بناء العلاقات الاجتماعية <span class="cite-pill">Sideridis, 2007</span>، الإحباط، والاندفاعية.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Enhanced LD Types: Interactive Cards + Toggleable Clean Table -->
+            <section class="lesson-section" id="sec-types">
+              <div class="section-head-row">
+                <h2>4. أنواع صعوبات التعلم ومظاهرها الأساسية</h2>
+                <div class="view-switcher" role="group" aria-label="تبديل طريقة العرض">
+                  <button type="button" class="view-switch-btn active" data-ld-view="cards">بطاقات تفاعلية</button>
+                  <button type="button" class="view-switch-btn" data-ld-view="table">جدول مقارن</button>
+                </div>
+              </div>
+
+              <!-- Default: Interactive 2x2 Visual Cards -->
+              <div class="ld-types-grid" id="ld-view-cards">
+                <article class="ld-type-card" style="--card-accent: var(--rti-tier1-color);">
+                  <div class="ld-type-head">
+                    <div class="ld-type-icon mint">📖</div>
+                    <div>
+                      <h3>عسر القراءة</h3>
+                      <span class="term-en">Dyslexia</span>
+                    </div>
+                  </div>
+                  <p style="margin:0; font-size:0.89rem; color:var(--text-body);">
+                    ترتبط بصعوبات المعالجة الصوتية، مما يؤثر في سرعة ودقة القراءة واستيعاب النص.
+                  </p>
+                  <div class="symptom-chips">
+                    <span class="symptom-chip">التعرف على الكلمات</span>
+                    <span class="symptom-chip">فك الرموز</span>
+                    <span class="symptom-chip">التهجئة</span>
+                    <span class="symptom-chip">الطلاقة والفهم</span>
+                  </div>
+                  <button type="button" class="ld-tip-toggle" onclick="toggleLdTip(this)">💡 كيف ألاحظها داخل الصف؟</button>
+                  <div class="ld-tip-box">
+                    يتردد الطالب عند قراءة كلمات مألوفة، أو يبدّل أحرفاً متشابهة، بينما يجيب بثقة عند سماع السؤال شفهياً.
+                  </div>
+                  <div class="ld-type-foot">
+                    <span>المرجع العلمي</span>
+                    <span class="cite-pill">Metsala &amp; Ehri, 1998</span>
+                  </div>
+                </article>
+
+                <article class="ld-type-card" style="--card-accent: #6AB2AB;">
+                  <div class="ld-type-head">
+                    <div class="ld-type-icon mint">✍️</div>
+                    <div>
+                      <h3>عسر الكتابة</h3>
+                      <span class="term-en">Dysgraphia</span>
+                    </div>
+                  </div>
+                  <p style="margin:0; font-size:0.89rem; color:var(--text-body);">
+                    تحديات في التعبير الكتابي والكتابة اليدوية وتنظيم الأفكار بصرياً على الورق.
+                  </p>
+                  <div class="symptom-chips">
+                    <span class="symptom-chip">الكتابة اليدوية</span>
+                    <span class="symptom-chip">تشكيل الحروف</span>
+                    <span class="symptom-chip">التهجئة</span>
+                    <span class="symptom-chip">تنظيم الأفكار</span>
+                  </div>
+                  <button type="button" class="ld-tip-toggle" onclick="toggleLdTip(this)">💡 كيف ألاحظها داخل الصف؟</button>
+                  <div class="ld-tip-box">
+                    بطء شديد وإجهاد واضح عند النسخ من السبورة، مع تفاوت حجم الحروف وتباعدها رغم وضوح أفكاره شفهياً.
+                  </div>
+                  <div class="ld-type-foot">
+                    <span>المرجع العلمي</span>
+                    <span class="cite-pill">Berninger, 2009</span>
+                  </div>
+                </article>
+
+                <article class="ld-type-card" style="--card-accent: #EE9F42;">
+                  <div class="ld-type-head">
+                    <div class="ld-type-icon amber">🔢</div>
+                    <div>
+                      <h3>عسر الحساب</h3>
+                      <span class="term-en">Dyscalculia</span>
+                    </div>
+                  </div>
+                  <p style="margin:0; font-size:0.89rem; color:var(--text-body);">
+                    صعوبة استيعاب المفاهيم العددية والعلاقات المكانية والعمليات الرياضية المجردة.
+                  </p>
+                  <div class="symptom-chips">
+                    <span class="symptom-chip">فهم الأعداد</span>
+                    <span class="symptom-chip">التسلسل الرياضي</span>
+                    <span class="symptom-chip">العلاقات المكانية</span>
+                    <span class="symptom-chip">العمليات المجردة</span>
+                  </div>
+                  <button type="button" class="ld-tip-toggle" onclick="toggleLdTip(this)">💡 كيف ألاحظها داخل الصف؟</button>
+                  <div class="ld-tip-box">
+                    صعوبة حفظ حقائق الجمع/الضرب أو قراءة الساعة والكسور، مع تحسن ملحوظ عند استخدام المجسمات والتمثيل البصري.
+                  </div>
+                  <div class="ld-type-foot">
+                    <span>المرجع العلمي</span>
+                    <span class="cite-pill">Shalev et al., 2005</span>
+                  </div>
+                </article>
+
+                <article class="ld-type-card" style="--card-accent: #C86A2B;">
+                  <div class="ld-type-head">
+                    <div class="ld-type-icon warm">🧠</div>
+                    <div>
+                      <h3>اضطرابات معالجة المعلومات</h3>
+                      <span class="term-en">Information Processing</span>
+                    </div>
+                  </div>
+                  <p style="margin:0; font-size:0.89rem; color:var(--text-body);">
+                    صعوبة استقبال المعلومات الحسية ومعالجتها وتنظيمها بما يؤثر في سرعة المعالجة والذاكرة.
+                  </p>
+                  <div class="symptom-chips">
+                    <span class="symptom-chip">المعالجة الحسية</span>
+                    <span class="symptom-chip">تنظيم المعلومات</span>
+                    <span class="symptom-chip">سرعة المعالجة</span>
+                    <span class="symptom-chip">الذاكرة العاملة</span>
+                  </div>
+                  <button type="button" class="ld-tip-toggle" onclick="toggleLdTip(this)">💡 كيف ألاحظها داخل الصف؟</button>
+                  <div class="ld-tip-box">
+                    يحتاج وقتاً أطول للاستجابة بعد سماع التعليمات المركّبة، ويستفيد كثيراً من تجزئة الخطوات ودعمها بصرياً.
+                  </div>
+                  <div class="ld-type-foot">
+                    <span>المرجع العلمي</span>
+                    <span class="cite-pill">Semrud-Clikeman, 2009</span>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Secondary: Clean Balanced 3-Column Comparison Table -->
+              <div class="styled-table-wrap" id="ld-view-table" style="display:none;">
+                <table class="styled-table">
+                  <thead>
+                    <tr>
+                      <th style="width:26%;">نوع الصعوبة والمصطلح</th>
+                      <th>المظاهر الأساسية في الصف</th>
+                      <th style="width:21%;">المرجع</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <strong style="display:block; color:var(--teal-dark);">📖 عسر القراءة</strong>
+                        <span class="term-en" style="margin-top:4px;">Dyslexia</span>
+                      </td>
+                      <td>صعوبة التعرف على الكلمات، وفك الرموز، والتهجئة، والطلاقة القرائية، والفهم؛ ترتبط بصعوبات المعالجة الصوتية.</td>
+                      <td><span class="cite-pill">Metsala &amp; Ehri, 1998</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <strong style="display:block; color:var(--teal-dark);">✍️ عسر الكتابة</strong>
+                        <span class="term-en" style="margin-top:4px;">Dysgraphia</span>
+                      </td>
+                      <td>صعوبات الكتابة اليدوية والتعبير الكتابي، وتشكيل الحروف، والتهجئة، وتنظيم الأفكار على الورق.</td>
+                      <td><span class="cite-pill">Berninger, 2009</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <strong style="display:block; color:var(--teal-dark);">🔢 عسر الحساب</strong>
+                        <span class="term-en" style="margin-top:4px;">Dyscalculia</span>
+                      </td>
+                      <td>صعوبة فهم المفاهيم الرياضية والأعداد والتسلسل والعلاقات المكانية والعمليات المجردة.</td>
+                      <td><span class="cite-pill">Shalev et al., 2005</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <strong style="display:block; color:var(--teal-dark);">🧠 معالجة المعلومات</strong>
+                        <span class="term-en" style="margin-top:4px;">Information Processing</span>
+                      </td>
+                      <td>صعوبة استقبال المعلومات الحسية ومعالجتها وتنظيمها، مما يؤثر في سرعة المعالجة والذاكرة.</td>
+                      <td><span class="cite-pill">Semrud-Clikeman, 2009</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Interactive RTI 3-Tier Pyramid + Synchronized Pie Chart -->
+            <section class="lesson-section" id="sec-rti">
+              <h2>5. التحديد والتقييم ونموذج الاستجابة للتدخل (<span dir="ltr">RTI</span>)</h2>
+              <p style="color:var(--text-body); margin-top:-4px; font-size:0.93rem;">
+                تتطلب عملية التحديد والتقييم <strong>تقييمات شاملة: أكاديمية، ومعرفية، وملاحظة منظمة، ومتابعة مستمرة للتقدم</strong>. ويُعد نموذج الاستجابة للتدخل (<span class="term-en">Response to Intervention – RTI</span>) حجر الزاوية فيها، وينقسم إلى ثلاثة مستويات <span class="cite-pill">Fuchs &amp; Fuchs, 2007; NRCLD, 2007</span>. اضغطي على أي مستوى في الهرم أو المخطط الدائري لاستعراض تفاصيله:
+              </p>
+
+              <div class="rti-studio">
+                <div class="rti-visuals-grid">
+                  <!-- Right: Clean 3-Tier Pyramid -->
+                  <div class="rti-pyramid-box">
+                    <div class="rti-box-label">
+                      <span>مستويات التدخل المتدرجة</span>
+                      <span class="badge badge-mint" style="font-size:0.72rem;">اختر مستوى</span>
+                    </div>
+                    <div class="rti-pyramid" role="tablist" aria-label="مستويات نموذج RTI">
+                      <button type="button" class="rti-tier-btn rti-tier-3" data-tier="3">
+                        <span>المستوى الثالث • فردي مكثف</span>
+                        <span class="rti-pct-chip">5%</span>
+                      </button>
+                      <button type="button" class="rti-tier-btn rti-tier-2" data-tier="2">
+                        <span>المستوى الثاني • مجموعات صغيرة</span>
+                        <span class="rti-pct-chip">15%</span>
+                      </button>
+                      <button type="button" class="rti-tier-btn rti-tier-1 active" data-tier="1">
+                        <span>المستوى الأول • جميع الطلاب</span>
+                        <span class="rti-pct-chip">80%</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Left: Interactive SVG Donut / Pie Chart -->
+                  <div class="pie-card">
+                    <div class="rti-box-label" style="width:100%;">
+                      <span>توزيع الطلاب حسب مستوى الدعم</span>
+                      <span style="font-size:0.74rem; color:var(--teal-main);">مخطط دائري</span>
+                    </div>
+                    <div class="pie-wrap">
+                      <svg class="pie-svg" viewBox="0 0 200 200" aria-label="مخطط دائري لتوزيع مستويات RTI">
+                        <g transform="rotate(-90 100 100)">
+                          <!-- Circumference = 2 * pi * 72 = 452.39 -->
+                          <circle class="pie-slice active" data-tier="1" cx="100" cy="100" r="72"
+                            stroke="var(--rti-tier1-color)" stroke-dasharray="357 453" stroke-dashoffset="0"></circle>
+                          <circle class="pie-slice" data-tier="2" cx="100" cy="100" r="72"
+                            stroke="#EE9F42" stroke-dasharray="63 453" stroke-dashoffset="-362"></circle>
+                          <circle class="pie-slice" data-tier="3" cx="100" cy="100" r="72"
+                            stroke="#C86A2B" stroke-dasharray="19 453" stroke-dashoffset="-430"></circle>
+                        </g>
+                      </svg>
+                      <div class="pie-center">
+                        <div class="pie-center-pct" id="pie-center-pct">80%</div>
+                        <div class="pie-center-label" id="pie-center-label">المستوى الأول</div>
+                      </div>
+                    </div>
+                    <div class="pie-legend">
+                      <button type="button" class="pie-legend-btn active" data-tier="1">
+                        <span class="legend-dot" style="background:var(--rti-tier1-color);"></span>
+                        <span>الأول 80%</span>
+                      </button>
+                      <button type="button" class="pie-legend-btn" data-tier="2">
+                        <span class="legend-dot" style="background:#EE9F42;"></span>
+                        <span>الثاني 15%</span>
+                      </button>
+                      <button type="button" class="pie-legend-btn" data-tier="3">
+                        <span class="legend-dot" style="background:#C86A2B;"></span>
+                        <span>الثالث 5%</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Structured Teacher Detail Panel -->
+                <div class="rti-detail-card" id="rti-detail">
+                  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                    <span class="badge badge-mint">المستوى الأول — <span dir="ltr">Tier 1</span></span>
+                    <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">الوقاية والتعليم الأساسي</span>
+                  </div>
+                  <h3 style="margin:10px 0 6px; color:var(--teal-dark); font-size:1.15rem;">التعليم الأساسي عالي الجودة لجميع الطلاب</h3>
+                  <p style="margin:0; color:var(--text-body); font-size:0.94rem;">
+                    تقديم تعليم صفي قائم على الأدلة داخل الفصل العادي لجميع المتعلمين مع متابعة ومسح دوري لاكتشاف أي مؤشرات تعثر مبكرة قبل تفاقمها.
+                  </p>
+                  <div class="rti-detail-meta">
+                    <div class="rti-meta-chip">
+                      <span>النسبة التقريبية للطلاب</span>
+                      <strong>نحو 80% من الفصل</strong>
+                    </div>
+                    <div class="rti-meta-chip">
+                      <span>نطاق التنفيذ</span>
+                      <strong>معلم الصف العادي</strong>
+                    </div>
+                    <div class="rti-meta-chip">
+                      <span>وتيرة المتابعة</span>
+                      <strong>مسح دوري كل فصل دراسي</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Developmental Stages from Unit 2 DOCX -->
+            <section class="lesson-section" id="sec-stages">
+              <h2>6. مظاهر صعوبات التعلم عبر المراحل العمرية</h2>
+              <div class="stages-grid">
+                <div class="stage-card">
+                  <div class="stage-num">1</div>
+                  <h4>الطفولة المبكرة</h4>
+                  <p>تأخر اكتساب اللغة، صعوبة اتباع التعليمات البسيطة، التعثر في تعلم الألوان والأرقام والحروف، وضعف المهارات الحركية.</p>
+                </div>
+                <div class="stage-card">
+                  <div class="stage-num">2</div>
+                  <h4>المرحلة المدرسية</h4>
+                  <p>صعوبة الربط بين الحروف وأصواتها، تعثر القراءة والتهجئة والحساب، وبطء اكتساب المهارات وتذكرها.</p>
+                </div>
+                <div class="stage-card">
+                  <div class="stage-num">3</div>
+                  <h4>مرحلة المراهقة</h4>
+                  <p>استمرار الصعوبات الأكاديمية مع تحديات تنظيم الوقت، وإدارة المهام، والتعامل مع المفاهيم المجردة، والتفاعل الاجتماعي.</p>
+                </div>
+                <div class="stage-card">
+                  <div class="stage-num">4</div>
+                  <h4>مرحلة الرشد</h4>
+                  <p>التأثير في التعليم العالي والعمل، خصوصاً مهارات القراءة والكتابة والحساب والتنظيم وإدارة الوقت.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Classroom Strategies Grid -->
+            <section class="lesson-section" id="sec-strategies">
+              <h2>7. الاستراتيجيات والتسهيلات الصفية للمعلم</h2>
+              <p style="color:var(--text-muted); margin-top:-6px; font-size:0.9rem;">أظهرت الأدبيات العلمية فاعلية الممارسات التالية <span class="cite-pill">Adams, 1990; Fuchs et al., 1997; Graham et al., 2000</span>:</p>
+              <div class="strategy-grid">
+                <div class="strategy-card">
+                  <h4>🎯 التعليم الصريح والمباشر</h4>
+                  <p>تقديم المهارات بصورة منظمة وخطوات متسلسلة واضحة مع نمذجة الحل أمام الطالب.</p>
+                </div>
+                <div class="strategy-card">
+                  <h4>🪜 التعليم المتدرج والتكرار</h4>
+                  <p>الانتقال الممنهج من المهارات البسيطة إلى المعقدة وتوفير فرص ممارسة موجهة ومتكررة.</p>
+                </div>
+                <div class="strategy-card">
+                  <h4>🌟 التعزيز الإيجابي والتنظيم الذاتي</h4>
+                  <p>تدريب الطالب على مراقبة أدائه وتخطيط مهامه مع تعزيز الثقة بالنفس والدافعية.</p>
+                </div>
+                <div class="strategy-card">
+                  <h4>🛠️ التسهيلات والتقنيات المساندة</h4>
+                  <p>منح وقت إضافي في الاختبارات، تبسيط التعليمات، وتوظيف الوسائل البصرية والسمعية.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Quick Ungraded Self-Check -->
+            <section class="knowledge-check" id="sec-check">
+              <span class="badge badge-amber">تحقق سريع من فهمك (نشاط تفاعلي غير مُقيّم)</span>
+              <h3 style="margin:10px 0 4px; color:var(--teal-dark); font-size:1.08rem;">
+                طالب في الصف الرابع يقرأ بطلاقة متدنية ويجد صعوبة في ربط الحروف بأصواتها، بينما يتفوق في المناقشات الشفهية والرياضيات. أي صعوبة يُرجّح وجودها؟
+              </h3>
+              <div class="kc-options" id="kc-ld">
+                <button type="button" class="kc-option" data-correct="true">عسر القراءة (Dyslexia) المرتبط بصعوبات المعالجة الصوتية</button>
+                <button type="button" class="kc-option" data-correct="false">عسر الحساب (Dyscalculia)</button>
+                <button type="button" class="kc-option" data-correct="false">انخفاض عام في مستوى الذكاء</button>
+              </div>
+              <div id="kc-feedback-ld" style="margin-top:12px; font-weight:700; font-size:0.92rem;"></div>
+            </section>
+          </div>
+
+          <!-- Dynamic Container for Topics 2–8 + Summary & References (Full Unit 2 DOCX Coverage) -->
+          <div id="topic-dynamic" style="display:none;">
+            <nav class="lesson-jump-bar" id="dynamic-jump-bar" aria-label="التنقل السريع داخل المحور"></nav>
+            <div id="dynamic-body"></div>
+          </div>
+
+          <!-- Footer Action Bar: Complete Lesson & Advance -->
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:24px; margin-top:28px; border-top:1px solid var(--border-soft);">
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="unit.html" class="btn btn-outline">العودة لصفحة الوحدة</a>
+              <a href="#" id="prev-topic-btn" class="btn btn-ghost" style="display:none;">→ المحور السابق</a>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" id="complete-lesson-btn" class="btn btn-primary btn-lg">
+                ✓ إكمال المحور والانتقال للخطوة التالية
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/unit2-references.js"></script>
+  <script src="js/unit2-content.js"></script>
+  <script>
+    Tamayuz.renderChrome('lesson');
+
+    const topics = window.UNIT2_TOPICS || [];
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get('topic') || 'ld';
+    const topicIdx = Math.max(0, topics.findIndex(t => t.id === requested));
+    const currentTopic = topics[topicIdx] || topics[0];
+    const activeTopic = currentTopic ? currentTopic.id : 'ld';
+
+    // Update page header & title
+    if (currentTopic) {
+      document.title = `${currentTopic.num}: ${currentTopic.shortTitle} | منصة تمايز`;
+      document.getElementById('lesson-badge').textContent = currentTopic.badge;
+      document.getElementById('lesson-title').textContent = currentTopic.title;
+    }
+
+    // Previous topic button
+    const prevBtn = document.getElementById('prev-topic-btn');
+    if (topicIdx > 0 && prevBtn) {
+      const prevTopic = topics[topicIdx - 1];
+      prevBtn.href = prevTopic.href;
+      prevBtn.textContent = `→ السابق: ${prevTopic.num}`;
+      prevBtn.style.display = 'inline-flex';
+    }
+
+    // Update Complete CTA label based on next step
+    const completeBtn = document.getElementById('complete-lesson-btn');
+    const nextTopic = topics[topicIdx + 1];
+    if (completeBtn) {
+      if (nextTopic) {
+        completeBtn.textContent = `✓ إكمال والانتقال إلى ${nextTopic.num}: ${nextTopic.shortTitle}`;
+      } else {
+        completeBtn.textContent = '✓ إكمال الوحدة والانتقال للاختبار القصير';
+      }
+    }
+
+    // Active section IDs for jump bar tracking
+    let secIds = ['sec-video', 'sec-concept', 'sec-causes', 'sec-traits', 'sec-types', 'sec-rti', 'sec-stages', 'sec-strategies', 'sec-check'];
+    let activeJumpBar = document.getElementById('ld-jump-bar');
+
+    // Render dynamic topic (2–8 + summary)
+    if (activeTopic !== 'ld' && window.UNIT2_CONTENT && window.UNIT2_CONTENT[activeTopic]) {
+      const data = window.UNIT2_CONTENT[activeTopic];
+      document.getElementById('topic-ld').style.display = 'none';
+      const dynWrap = document.getElementById('topic-dynamic');
+      dynWrap.style.display = 'block';
+
+      const jumpBar = document.getElementById('dynamic-jump-bar');
+      jumpBar.innerHTML = (data.jumps || []).map((j, idx) =>
+        `<a href="#${j.id}" class="jump-pill ${idx === 0 ? 'active' : ''}">${j.label}</a>`
+      ).join('');
+      activeJumpBar = jumpBar;
+      secIds = (data.jumps || []).map(j => j.id);
+
+      document.getElementById('dynamic-body').innerHTML = data.html;
+
+      // Populate full 109 references & live filter on summary topic
+      if (activeTopic === 'summary' && Array.isArray(window.UNIT2_REFERENCES)) {
+        const refListEl = document.getElementById('unit2-ref-list');
+        const refCountBadge = document.getElementById('ref-count-badge');
+        const refSearchInput = document.getElementById('ref-search-input');
+
+        function renderRefs(filterText = '') {
+          const q = filterText.trim().toLowerCase();
+          const filtered = q
+            ? window.UNIT2_REFERENCES.filter(r => r.toLowerCase().includes(q))
+            : window.UNIT2_REFERENCES;
+          if (refCountBadge) {
+            refCountBadge.textContent = q
+              ? `${filtered.length} من ${window.UNIT2_REFERENCES.length} مرجع`
+              : `${window.UNIT2_REFERENCES.length} مرجعاً`;
+          }
+          if (refListEl) {
+            refListEl.innerHTML = filtered.length
+              ? filtered.map(r => `<li>${r.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</li>`).join('')
+              : '<li style="direction:rtl; text-align:right;">لا توجد مراجع مطابقة لعبارة البحث.</li>';
+          }
+        }
+
+        renderRefs();
+        if (refSearchInput) {
+          refSearchInput.addEventListener('input', (e) => renderRefs(e.target.value));
+        }
+      }
+
+      if (window.Tamayuz && typeof window.Tamayuz.enhanceEnglishWords === 'function') {
+        window.Tamayuz.enhanceEnglishWords(dynWrap);
+      }
+    }
+
+    // Render sidebar outline (all 8 topics + summary + quiz unlocked)
+    function renderOutline() {
+      const s = Tamayuz.getState();
+      const doneList = s.unit2LessonsDone || [];
+
+      const items = topics.map(t => ({
+        id: t.id,
+        num: t.num,
+        title: t.shortTitle,
+        href: t.href,
+        state: activeTopic === t.id ? 'active' : (doneList.includes(t.id) ? 'done' : 'open')
+      }));
+
+      items.push({
+        id: 'quiz',
+        num: 'الاختبار',
+        title: 'اختبار الوحدة الثانية القصير',
+        href: 'quiz.html?mode=unit2',
+        state: s.unit2QuizPassed ? 'done' : 'quiz-step'
+      });
+
+      document.getElementById('lesson-outline').innerHTML = items.map(it => `
+        <li class="stepper-item">
+          <a href="${it.href}" class="stepper-link ${it.state}">
+            <span class="stepper-icon">${it.state === 'done' ? '✓' : (it.state === 'active' ? '▶' : (it.state === 'quiz-step' ? '★' : '●'))}</span>
+            <span class="stepper-text">
+              <strong>${it.num}</strong>
+              <span>${it.title}</span>
+            </span>
+          </a>
+        </li>
+      `).join('');
+    }
+    renderOutline();
+
+    // Theater mode toggle
+    document.getElementById('theater-toggle').addEventListener('click', (e) => {
+      const layout = document.getElementById('lesson-layout');
+      layout.classList.toggle('theater-mode');
+      e.target.textContent = layout.classList.contains('theater-mode') ? 'إظهار قائمة المحاور' : 'وضع التركيز الكامل';
+    });
+
+    // Interactive Video Chapters & Synced Arabic Captions (Topic 1)
+    const ldVideo = document.getElementById('ld-video');
+    const ldCaption = document.getElementById('ld-caption');
+    const chapterBtns = document.querySelectorAll('.chapter-btn');
+    const LD_CHAPTERS = [
+      { start: 0, text: '💡 المشهد 1: صعوبات التعلم ليست انخفاضاً في الذكاء، بل اختلاف عصبي في طريقة استقبال الدماغ للمعلومات ومعالجتها.' },
+      { start: 7, text: '🧩 المشهد 2: التعليم الصريح والمباشر، والبطاقات البصرية المنظمة، ونموذج الاستجابة للتدخل (RTI) تفتح باب الفهم.' },
+      { start: 14, text: '✨ المشهد 3: بالدعم المناسب والبيئة الدامجة، تترابط الأفكار ويبرز إبداع الطالب وثقته بنفسه داخل الصف.' }
+    ];
+
+    function syncCaption(time) {
+      let activeIdx = 0;
+      if (time >= 13.5) activeIdx = 2;
+      else if (time >= 6.8) activeIdx = 1;
+      if (ldCaption) ldCaption.textContent = LD_CHAPTERS[activeIdx].text;
+      chapterBtns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+    }
+
+    if (ldVideo) {
+      ldVideo.addEventListener('timeupdate', () => syncCaption(ldVideo.currentTime));
+      chapterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sec = Number(btn.dataset.seek || 0);
+          ldVideo.currentTime = sec;
+          ldVideo.play();
+          syncCaption(sec);
+        });
+      });
+    }
+
+    // Scoped interactive tabs (works across all topics)
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      const section = btn.closest('.lesson-section') || document;
+      section.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      section.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const targetPanel = document.getElementById(btn.dataset.tab);
+      if (targetPanel) targetPanel.classList.add('active');
+    });
+
+    // LD Types: Cards <-> Table View Switcher & Classroom Tip Toggle
+    document.querySelectorAll('[data-ld-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.ldView;
+        document.querySelectorAll('[data-ld-view]').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('ld-view-cards').style.display = view === 'cards' ? 'grid' : 'none';
+        document.getElementById('ld-view-table').style.display = view === 'table' ? 'block' : 'none';
+      });
+    });
+
+    window.toggleLdTip = function(btn) {
+      const box = btn.nextElementSibling;
+      const isOpen = box.classList.toggle('open');
+      btn.textContent = isOpen ? '▲ إخفاء المؤشر الصفي' : '💡 كيف ألاحظها داخل الصف؟';
+    };
+
+    // Interactive RTI Pyramid + Synchronized Pie Chart (Topic 1)
+    const RTI_DATA = {
+      1: {
+        pct: '80%',
+        shortLabel: 'المستوى الأول',
+        badge: 'المستوى الأول — <span dir="ltr">Tier 1</span>',
+        badgeClass: 'badge-mint',
+        accent: 'var(--rti-tier1-color)',
+        tag: 'الوقاية والتعليم الأساسي',
+        title: 'التعليم الأساسي عالي الجودة لجميع الطلاب',
+        text: 'تقديم تعليم صفي قائم على الأدلة داخل الفصل العادي لجميع المتعلمين مع متابعة ومسح دوري لاكتشاف أي مؤشرات تعثر مبكرة قبل تفاقمها.',
+        ratio: 'نحو 80% من الفصل',
+        owner: 'معلم الصف العادي',
+        cadence: 'مسح دوري كل فصل دراسي'
+      },
+      2: {
+        pct: '15%',
+        shortLabel: 'المستوى الثاني',
+        badge: 'المستوى الثاني — <span dir="ltr">Tier 2</span>',
+        badgeClass: 'badge-amber',
+        accent: '#EE9F42',
+        tag: 'تدخل إضافي مستهدف',
+        title: 'تدخل إضافي مركّز في مجموعات صغيرة',
+        text: 'يُقدم للطلاب الذين أظهروا تعثراً في المستوى الأول؛ يتضمن جلسات دعم مستهدفة ومكثفة ضمن مجموعات صغيرة متجانسة مع قياس أسبوعي لمعدل التقدم.',
+        ratio: 'نحو 15% من الفصل',
+        owner: 'معلم الصف + معلم صعوبات التعلم',
+        cadence: 'متابعة أسبوعية أو كل أسبوعين'
+      },
+      3: {
+        pct: '5%',
+        shortLabel: 'المستوى الثالث',
+        badge: 'المستوى الثالث — <span dir="ltr">Tier 3</span>',
+        badgeClass: 'badge-danger',
+        accent: '#C86A2B',
+        tag: 'دعم فردي مكثف',
+        title: 'تدخل فردي مكثف وتقييم شامل (IEP)',
+        text: 'للطلاب الذين لم يستجيبوا بالقدر الكافي للمستويين السابقين؛ يتم تصميم تدخل فردي مكثف ومخصص، وقد يُحال الطالب لتقييم تربية خاصة شامل وإعداد خطة تربوية فردية.',
+        ratio: 'نحو 5% من الفصل',
+        owner: 'فريق متعدد التخصصات',
+        cadence: 'مراقبة تقدم مستمرة أسبوعياً'
+      }
+    };
+
+    function selectRtiTier(tier) {
+      const key = String(tier);
+      const info = RTI_DATA[key];
+      if (!info) return;
+
+      document.querySelectorAll('.rti-tier-btn').forEach(b => b.classList.toggle('active', b.dataset.tier === key));
+      document.querySelectorAll('.pie-legend-btn').forEach(b => b.classList.toggle('active', b.dataset.tier === key));
+      document.querySelectorAll('.pie-slice').forEach(s => {
+        const isMatch = s.dataset.tier === key;
+        s.classList.toggle('active', isMatch);
+        s.classList.toggle('dimmed', !isMatch);
+      });
+
+      const pctEl = document.getElementById('pie-center-pct');
+      const lblEl = document.getElementById('pie-center-label');
+      if (pctEl) {
+        pctEl.textContent = info.pct;
+        pctEl.style.color = info.accent;
+      }
+      if (lblEl) lblEl.textContent = info.shortLabel;
+
+      const detailEl = document.getElementById('rti-detail');
+      if (detailEl) {
+        detailEl.style.borderRightColor = info.accent;
+        detailEl.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <span class="badge ${info.badgeClass}">${info.badge}</span>
+            <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">${info.tag}</span>
+          </div>
+          <h3 style="margin:10px 0 6px; color:var(--teal-dark); font-size:1.15rem;">${info.title}</h3>
+          <p style="margin:0; color:var(--text-body); font-size:0.94rem;">${info.text}</p>
+          <div class="rti-detail-meta">
+            <div class="rti-meta-chip">
+              <span>النسبة التقريبية للطلاب</span>
+              <strong>${info.ratio}</strong>
+            </div>
+            <div class="rti-meta-chip">
+              <span>نطاق التنفيذ</span>
+              <strong>${info.owner}</strong>
+            </div>
+            <div class="rti-meta-chip">
+              <span>وتيرة المتابعة</span>
+              <strong>${info.cadence}</strong>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    document.querySelectorAll('.rti-tier-btn, .pie-slice, .pie-legend-btn').forEach(el => {
+      el.addEventListener('click', () => selectRtiTier(el.dataset.tier));
+    });
+
+    // Reading Progress Bar & Active Jump Pill Tracking
+    const progressFill = document.getElementById('reading-progress-fill');
+
+    function updateScrollProgress() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0 && progressFill) {
+        const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / docHeight) * 100)));
+        progressFill.style.width = pct + '%';
+      }
+      if (!secIds.length || !activeJumpBar) return;
+      let current = secIds[0];
+      secIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 130) current = id;
+      });
+      activeJumpBar.querySelectorAll('.jump-pill').forEach(p =>
+        p.classList.toggle('active', p.getAttribute('href') === '#' + current)
+      );
+    }
+
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+
+    // Quick Knowledge Check interaction (works for Topic 1 and all dynamic topics)
+    document.addEventListener('click', (e) => {
+      const opt = e.target.closest('.kc-option');
+      if (!opt) return;
+      const box = opt.closest('.knowledge-check');
+      if (!box) return;
+      box.querySelectorAll('.kc-option').forEach(o => o.classList.remove('correct', 'wrong'));
+      const isCorrect = opt.dataset.correct === 'true';
+      opt.classList.add(isCorrect ? 'correct' : 'wrong');
+
+      const fb = box.querySelector('#kc-feedback-ld, .kc-feedback');
+      if (!fb) return;
+      fb.style.color = isCorrect ? 'var(--success)' : 'var(--danger)';
+      if (box.dataset.kcCorrect) {
+        fb.textContent = isCorrect ? box.dataset.kcCorrect : box.dataset.kcWrong;
+      } else {
+        fb.textContent = isCorrect
+          ? '✓ إجابة دقيقة! عسر القراءة (Dyslexia) يرتبط بالمعالجة الصوتية ولا يعني ضعفاً في الذكاء.'
+          : '✗ حاولي مرة أخرى — تذكري أن الطالب متفوق في الرياضيات والمناقشات الشفهية.';
+      }
+    });
+
+    // Complete topic CTA
+    document.getElementById('complete-lesson-btn').addEventListener('click', () => {
+      const s = Tamayuz.getState();
+      const set = new Set(s.unit2LessonsDone || []);
+      set.add(activeTopic);
+      Tamayuz.saveState({ unit2LessonsDone: Array.from(set), preTestDone: true });
+
+      if (nextTopic) {
+        Tamayuz.toast(`أحسنتِ! تم إكمال ${currentTopic.num}، جارٍ الانتقال إلى ${nextTopic.num}...`);
+        setTimeout(() => { window.location.href = nextTopic.href; }, 650);
+      } else {
+        Tamayuz.toast('ممتاز! أتممتِ جميع محاور الوحدة الثانية، جارٍ الانتقال للاختبار القصير...');
+        setTimeout(() => { window.location.href = 'quiz.html?mode=unit2'; }, 650);
+      }
+    });
+  </script>
+</body>
+</html>

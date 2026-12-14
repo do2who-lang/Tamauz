@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>مسار الدورة التدريبية | منصة تمايز</title>
+  <script>(function(){try{var t=localStorage.getItem('tamayuz_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Dynamic Resume Hero -->
+      <section class="resume-hero" id="resume-hero"></section>
+
+      <!-- Bento Progress Summary -->
+      <section class="bento-stats" aria-label="ملخص التقدم">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div style="flex:1;">
+            <span class="stat-label">التقدم العام في الدورة</span>
+            <div class="stat-value" id="stat-pct">0%</div>
+            <div class="progress-track" style="margin-top:8px;">
+              <div class="progress-fill" id="stat-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon amber">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div>
+            <span class="stat-label">الاختبار القبلي (البحثي)</span>
+            <div class="stat-value" id="stat-pre">بانتظار الإكمال</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <div>
+            <span class="stat-label">الوحدات المجتازة</span>
+            <div class="stat-value" id="stat-units">1 من 3</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon amber">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+          </div>
+          <div>
+            <span class="stat-label">شهادة إتمام الدورة</span>
+            <div class="stat-value" id="stat-cert">مقفلة</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Horizontal RTL Stepper Ribbon -->
+      <section class="journey-ribbon" id="journey-ribbon" aria-label="خطوات الرحلة التدريبية"></section>
+
+      <!-- Linear Gated Roadmap -->
+      <section>
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0; font-size:1.35rem; color:var(--teal-dark);">خريطة البرنامج التدريبي المتدرج</h2>
+            <p style="margin:2px 0 0; color:var(--text-muted); font-size:0.92rem;">تُفتح كل مرحلة تلقائياً فور إكمال المرحلة السابقة واجتياز اختبارها القصير</p>
+          </div>
+          <span class="badge badge-mint">نسبة الاجتياز المطلوبة: 70%</span>
+        </div>
+
+        <div class="journey-list" id="journey-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    Tamayuz.renderChrome('dashboard');
+
+    function renderDashboard() {
+      const s = Tamayuz.getState();
+      const pct = Tamayuz.getProgressPercent();
+
+      // Update bento metrics
+      document.getElementById('stat-pct').textContent = pct + '%';
+      document.getElementById('stat-bar').style.width = pct + '%';
+      document.getElementById('stat-pre').textContent = s.preTestDone ? 'مكتمل ✓' : 'مطلوب قبل البدء';
+      const unitsPassed = (s.unit1Done ? 1 : 0) + (s.unit2QuizPassed ? 1 : 0) + (s.finalExamPassed ? 1 : 0);
+      document.getElementById('stat-units').textContent = `${unitsPassed} من 3`;
+      document.getElementById('stat-cert').textContent = s.finalExamPassed ? 'جاهزة للتحميل ✓' : 'مقفلة';
+
+      // Dynamic Resume Hero CTA
+      let heroBadge = 'الخطوة الأولى المطلوبة';
+      let heroTitle = `مرحباً ${s.traineeName}، ابدئي بالاختبار القبلي`;
+      let heroDesc = 'قبل فتح الوحدات التدريبية، نرجو إكمال الاختبار القبلي لقياس المعرفة المبدئية ضمن الدراسة البحثية للبرنامج.';
+      let heroBtn = `<a href="pre-test.html" class="btn btn-amber btn-lg">بدء الاختبار القبلي الآن</a>`;
+
+      if (s.preTestDone && !s.unit2QuizPassed) {
+        heroBadge = 'واصلي رحلتك التعليمية';
+        heroTitle = 'الوحدة الثانية: الفئات المستهدفة في التربية الخاصة';
+        heroDesc = 'تعرّفي على 8 فئات رئيسية من ذوي الإعاقة عبر محاور تفاعلية وجداول مقارنة ومخططات تشخيصية، ثم اجتازي الاختبار القصير لفتح الوحدة التالية.';
+        heroBtn = `<a href="unit.html" class="btn btn-amber btn-lg">متابعة الوحدة الثانية</a>`;
+      } else if (s.unit2QuizPassed && !s.finalExamPassed) {
+        heroBadge = 'أوشكتِ على إنهاء البرنامج';
+        heroTitle = 'الاختبار النهائي (البعدي) جاهز الآن';
+        heroDesc = 'بعد اجتيازك للوحدات التدريبية، يمكنك الآن التقدم للاختبار النهائي المماثل للاختبار القبلي لقياس الأثر التدريبي والحصول على الشهادة.';
+        heroBtn = `<a href="quiz.html?mode=final" class="btn btn-amber btn-lg">بدء الاختبار النهائي</a>`;
+      } else if (s.finalExamPassed) {
+        heroBadge = 'تهانينا! أتممتِ متطلبات الدورة';
+        heroTitle = 'شهادة إتمام البرنامج التدريبي جاهزة';
+        heroDesc = `أنهيتِ جميع الوحدات واجتزتِ الاختبار النهائي بنسبة ${s.postScore || 90}%. يمكنك الآن عرض وتحميل شهادتك بصيغة PDF.`;
+        heroBtn = `<a href="certificate.html" class="btn btn-amber btn-lg">عرض وتحميل الشهادة</a>`;
+      }
+
+      document.getElementById('resume-hero').innerHTML = `
+        <div>
+          <span class="badge badge-amber">${heroBadge}</span>
+          <h1>${heroTitle}</h1>
+          <p>${heroDesc}</p>
+        </div>
+        <div>${heroBtn}</div>
+      `;
+
+      // Ribbon
+      const steps = [
+        { label: 'الاختبار القبلي', status: s.preTestDone ? 'done' : 'current' },
+        { label: 'الوحدة 1', status: !s.preTestDone ? 'locked' : 'done' },
+        { label: 'الوحدة 2 + اختبارها', status: !s.preTestDone ? 'locked' : (s.unit2QuizPassed ? 'done' : 'current') },
+        { label: 'الوحدة 3', status: s.unit2QuizPassed ? (s.finalExamPassed ? 'done' : 'current') : 'locked' },
+        { label: 'الاختبار النهائي', status: s.unit2QuizPassed ? (s.finalExamPassed ? 'done' : 'current') : 'locked' },
+        { label: 'الشهادة', status: s.finalExamPassed ? 'done' : 'locked' }
+      ];
+
+      document.getElementById('journey-ribbon').innerHTML = steps.map((st, idx) => `
+        <div class="ribbon-step ${st.status}">
+          <div class="ribbon-dot">${st.status === 'done' ? '✓' : (idx + 1)}</div>
+          <div class="ribbon-label">${st.label}</div>
+        </div>
+        ${idx < steps.length - 1 ? `<div class="ribbon-line ${st.status === 'done' ? 'done' : ''}"></div>` : ''}
+      `).join('');
+
+      // Roadmap rows
+      const lockSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+      const checkSvg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+      const preStatus = s.preTestDone ? 'is-done' : 'is-active is-special';
+      const u1Status = !s.preTestDone ? 'is-locked' : 'is-done';
+      const u2Status = !s.preTestDone ? 'is-locked' : (s.unit2QuizPassed ? 'is-done' : 'is-active');
+      const u3Status = !s.unit2QuizPassed ? 'is-locked' : (s.finalExamPassed ? 'is-done' : '');
+      const finalStatus = !s.unit2QuizPassed ? 'is-locked' : (s.finalExamPassed ? 'is-done' : 'is-active is-special');
+      const certStatus = s.finalExamPassed ? 'is-done is-special' : 'is-locked';
+
+      document.getElementById('journey-list').innerHTML = `
+        <!-- 0. Pre-test -->
+        <article class="module-row ${preStatus}">
+          <div class="module-info">
+            <div class="module-num">${s.preTestDone ? checkSvg : '0'}</div>
+            <div class="module-meta">
+              <span class="badge ${s.preTestDone ? 'badge-success' : 'badge-amber'}">${s.preTestDone ? 'مكتمل — مسجّل في الدراسة البحثية' : 'الخطوة الإلزامية قبل البدء'}</span>
+              <h3>الاختبار القبلي (Pre-Test)</h3>
+              <p>اختبار تشخيصي قصير مماثل للاختبار النهائي؛ يهدف لقياس أثر البرنامج التدريبي مقارنةً بالنتائج البعدية.</p>
+              <div class="module-tags">
+                <span class="badge badge-mint">5 أسئلة عينة</span>
+                <span class="badge badge-mint">محاولة واحدة</span>
+              </div>
+            </div>
+          </div>
+          <div class="module-action">
+            ${s.preTestDone
+              ? `<span class="badge badge-success">تم التسليم بنجاح</span>`
+              : `<a href="pre-test.html" class="btn btn-amber">بدء الاختبار القبلي</a>`}
+          </div>
+        </article>
+
+        <!-- 1. Unit 1 -->
+        <article class="module-row ${u1Status}">
+          <div class="module-info">
+            <div class="module-num">${!s.preTestDone ? lockSvg : checkSvg}</div>
+            <div class="module-meta">
+              <span class="badge ${!s.preTestDone ? 'badge-locked' : 'badge-success'}">${!s.preTestDone ? 'مقفلة — تتطلب إكمال الاختبار القبلي' : 'مكتملة (معاينة تمهيدية)'}</span>
+              <h3>الوحدة الأولى: مدخل إلى التربية الخاصة</h3>
+              <p>المادة العلمية قيد الإعداد من د. طارق — تظهر هنا كمثال على إتمام الوحدة الأولى وفتح الوحدة الثانية بالتدرج.</p>
+              <div class="module-tags">
+                <span class="badge badge-mint">إعداد: د. طارق</span>
+                <span class="badge badge-mint">اختبار قصير مجتاز</span>
+              </div>
+            </div>
+          </div>
+          <div class="module-action">
+            ${!s.preTestDone
+              ? `<span class="badge badge-locked">مقفلة</span>`
+              : `<span class="badge badge-success">مجتازة (90%)</span>`}
+          </div>
+        </article>
+
+        <!-- 2. Unit 2 (REAL CONTENT) -->
+        <article class="module-row ${u2Status}">
+          <div class="module-info">
+            <div class="module-num">${!s.preTestDone ? lockSvg : (s.unit2QuizPassed ? checkSvg : '2')}</div>
+            <div class="module-meta">
+              <span class="badge ${!s.preTestDone ? 'badge-locked' : (s.unit2QuizPassed ? 'badge-success' : 'badge-mint')}">
+                ${!s.preTestDone ? 'مقفلة — أكمل الاختبار القبلي أولاً' : (s.unit2QuizPassed ? `مجتازة (${s.unit2QuizScore}%)` : 'متاحة الآن — المحتوى العلمي الكامل')}
+              </span>
+              <h3>الوحدة الثانية: الفئات المستهدفة في التربية الخاصة</h3>
+              <p>تغطي 8 فئات رئيسية (صعوبات التعلم، ADHD، EBD، التواصل، السمعية، البصرية، التوحد، الإعاقات المتعددة) عبر محاور تفاعلية واختبار قصير.</p>
+              <div class="module-tags">
+                <span class="badge badge-mint">8 محاور تفاعلية</span>
+                <span class="badge badge-mint">جداول ومخططات</span>
+                <span class="badge badge-amber">اختبار وحدة قصير</span>
+              </div>
+            </div>
+          </div>
+          <div class="module-action">
+            ${!s.preTestDone
+              ? `<button class="btn btn-outline btn-sm disabled" disabled>مقفلة</button>`
+              : `<a href="unit.html" class="btn btn-primary">${s.unit2QuizPassed ? 'مراجعة الوحدة' : 'دخول الوحدة الثانية'}</a>`}
+          </div>
+        </article>
+
+        <!-- 3. Unit 3 -->
+        <article class="module-row ${u3Status}">
+          <div class="module-info">
+            <div class="module-num">${!s.unit2QuizPassed ? lockSvg : '3'}</div>
+            <div class="module-meta">
+              <span class="badge ${!s.unit2QuizPassed ? 'badge-locked' : 'badge-mint'}">
+                ${!s.unit2QuizPassed ? 'مقفلة — تُفتح بعد اجتياز اختبار الوحدة الثانية' : 'مفتوحة الآن بعد اجتياز الوحدة الثانية ✓'}
+              </span>
+              <h3>الوحدة الثالثة: التكنولوجيا المساندة في التعليم الدامج</h3>
+              <p>استراتيجيات وأدوات التكنولوجيا المساندة لدعم مشاركة جميع المتعلمين (مثال الوحدة الوارد في التصميم المقترح).</p>
+              <div class="module-tags">
+                <span class="badge badge-mint">4 محاور</span>
+                <span class="badge badge-mint">90 دقيقة</span>
+              </div>
+            </div>
+          </div>
+          <div class="module-action">
+            ${!s.unit2QuizPassed
+              ? `<span class="badge badge-locked">مقفلة بقفل التدرج</span>`
+              : `<span class="badge badge-success">تم فتح الوحدة!</span>`}
+          </div>
+        </article>
+
+        <!-- Final Exam -->
+        <article class="module-row ${finalStatus}">
+          <div class="module-info">
+            <div class="module-num">${!s.unit2QuizPassed ? lockSvg : (s.finalExamPassed ? checkSvg : '★')}</div>
+            <div class="module-meta">
+              <span class="badge ${!s.unit2QuizPassed ? 'badge-locked' : (s.finalExamPassed ? 'badge-success' : 'badge-amber')}">
+                ${!s.unit2QuizPassed ? 'مقفل حتى إكمال الوحدات' : (s.finalExamPassed ? `مجتاز (${s.postScore}%)` : 'متاح الآن للتقييم البعدي')}
+              </span>
+              <h3>الاختبار النهائي / البعدي (Post-Test)</h3>
+              <p>مماثل للاختبار القبلي لقياس مقدار التحسن المعرفي ضمن الدراسة البحثية، واجتيازه شرط للحصول على الشهادة.</p>
+            </div>
+          </div>
+          <div class="module-action">
+            ${!s.unit2QuizPassed
+              ? `<span class="badge badge-locked">مقفل</span>`
+              : `<a href="quiz.html?mode=final" class="btn btn-amber">${s.finalExamPassed ? 'عرض النتيجة' : 'بدء الاختبار النهائي'}</a>`}
+          </div>
+        </article>
+
+        <!-- Certificate -->
+        <article class="module-row ${certStatus}">
+          <div class="module-info">
+            <div class="module-num">${s.finalExamPassed ? checkSvg : lockSvg}</div>
+            <div class="module-meta">
+              <span class="badge ${s.finalExamPassed ? 'badge-success' : 'badge-locked'}">
+                ${s.finalExamPassed ? 'مفتوحة وجاهزة للتحميل' : 'مقفلة — تتطلب اجتياز الاختبار النهائي'}
+              </span>
+              <h3>شهادة إتمام الدورة التدريبية</h3>
+              <p>شهادة معتمدة قابلة للطباعة والتحميل بصيغة PDF باسم المتدرب ورمز تحقق فريد.</p>
+            </div>
+          </div>
+          <div class="module-action">
+            ${s.finalExamPassed
+              ? `<a href="certificate.html" class="btn btn-primary">عرض الشهادة</a>`
+              : `<span class="badge badge-locked">مقفلة</span>`}
+          </div>
+        </article>
+      `;
+    }
+
+    renderDashboard();
+  </script>
+</body>
+</html>

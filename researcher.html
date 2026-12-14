@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>لوحة الباحث وقياس الأثر | منصة تمايز</title>
+  <script>(function(){try{var t=localStorage.getItem('tamayuz_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:22px;">
+        <div>
+          <span class="badge badge-amber">معاينة خاصة بفريق الدراسة البحثية</span>
+          <h1 style="margin:6px 0 0; font-size:1.65rem; color:var(--teal-dark);">لوحة الباحث — متابعة المتدربين وقياس الأثر (القبلي مقابل البعدي)</h1>
+          <p style="margin:4px 0 0; color:var(--text-muted); font-size:0.94rem;">تُظهر كيف تساعد المنصة فريق المنحة في إدارة الحسابات وتصدير البيانات الجاهزة للتحليل الإحصائي (Excel / SPSS).</p>
+        </div>
+        <button type="button" id="export-csv-btn" class="btn btn-primary">
+          ⬇ تصدير بيانات الدراسة (CSV / Excel)
+        </button>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="bento-stats">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div>
+            <span class="stat-label">عينة المتدربين المسجّلين</span>
+            <div class="stat-value">42 معلماً</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📉</div>
+          <div>
+            <span class="stat-label">متوسط الاختبار القبلي</span>
+            <div class="stat-value">54%</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon amber">📈</div>
+          <div>
+            <span class="stat-label">متوسط الاختبار البعدي</span>
+            <div class="stat-value" style="color:var(--success);">88%</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon amber">✨</div>
+          <div>
+            <span class="stat-label">متوسط التحسن المعرفي</span>
+            <div class="stat-value" style="color:var(--success);">+34%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visual Comparison Chart -->
+      <section class="card" style="margin-bottom:24px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:8px;">
+          <div>
+            <h2 style="margin:0; font-size:1.2rem; color:var(--teal-dark);">مقارنة متوسط الدرجات (القبلي مقابل البعدي) حسب محاور البرنامج</h2>
+            <span style="font-size:0.84rem; color:var(--text-muted);">بيانات تمثيلية لتوضيح شكل التقرير التحليلي لفريق البحث</span>
+          </div>
+          <div style="display:flex; gap:16px; font-size:0.84rem; font-weight:700;">
+            <span style="display:flex; align-items:center; gap:6px;"><span style="width:12px; height:12px; border-radius:4px; background:var(--bar-pre-bg); display:inline-block;"></span> الاختبار القبلي</span>
+            <span style="display:flex; align-items:center; gap:6px;"><span style="width:12px; height:12px; border-radius:4px; background:var(--bar-post-bg); display:inline-block;"></span> الاختبار البعدي</span>
+          </div>
+        </div>
+
+        <div class="chart-bars">
+          <div class="chart-group">
+            <div class="bar-pair">
+              <div class="bar-col bar-pre" style="height: 52%;"><span>52%</span></div>
+              <div class="bar-col bar-post" style="height: 89%;"><span>89%</span></div>
+            </div>
+            <strong style="font-size:0.84rem; color:var(--teal-dark);">صعوبات التعلم وRTI</strong>
+          </div>
+          <div class="chart-group">
+            <div class="bar-pair">
+              <div class="bar-col bar-pre" style="height: 48%;"><span>48%</span></div>
+              <div class="bar-col bar-post" style="height: 86%;"><span>86%</span></div>
+            </div>
+            <strong style="font-size:0.84rem; color:var(--teal-dark);">ADHD وEBD</strong>
+          </div>
+          <div class="chart-group">
+            <div class="bar-pair">
+              <div class="bar-col bar-pre" style="height: 56%;"><span>56%</span></div>
+              <div class="bar-col bar-post" style="height: 91%;"><span>91%</span></div>
+            </div>
+            <strong style="font-size:0.84rem; color:var(--teal-dark);">التواصل والحسّية</strong>
+          </div>
+          <div class="chart-group">
+            <div class="bar-pair">
+              <div class="bar-col bar-pre" style="height: 60%;"><span>60%</span></div>
+              <div class="bar-col bar-post" style="height: 87%;"><span>87%</span></div>
+            </div>
+            <strong style="font-size:0.84rem; color:var(--teal-dark);">التوحد والدمج</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trainee Cohort Table -->
+      <section class="card">
+        <h2 style="margin:0 0 14px; font-size:1.2rem; color:var(--teal-dark);">سجل متابعة عينة المتدربين</h2>
+        <div class="styled-table-wrap">
+          <table class="styled-table" id="research-table">
+            <thead>
+              <tr>
+                <th>المتدرب/ة</th>
+                <th>الاختبار القبلي</th>
+                <th>اختبار الوحدة 2</th>
+                <th>الاختبار البعدي</th>
+                <th>نسبة التحسن</th>
+                <th>حالة الشهادة</th>
+              </tr>
+            </thead>
+            <tbody id="research-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    Tamayuz.renderChrome('researcher');
+
+    const s = Tamayuz.getState();
+    const rows = [
+      {
+        name: `${s.traineeName} (الحساب الحالي)`,
+        pre: s.preScore !== null ? s.preScore : 60,
+        u2: s.unit2QuizScore !== null ? s.unit2QuizScore : 85,
+        post: s.postScore !== null ? s.postScore : (s.finalExamPassed ? 90 : null),
+        cert: s.finalExamPassed ? 'مُصدرة ✓' : 'قيد التدريب'
+      },
+      { name: 'أ. خالد الشهري', pre: 50, u2: 90, post: 92, cert: 'مُصدرة ✓' },
+      { name: 'أ. نورة الدوسري', pre: 55, u2: 85, post: 88, cert: 'مُصدرة ✓' },
+      { name: 'أ. عبد الله الغامدي', pre: 45, u2: 80, post: 84, cert: 'مُصدرة ✓' },
+      { name: 'أ. ريم القحطاني', pre: 60, u2: 75, post: null, cert: 'الوحدة الثالثة' }
+    ];
+
+    document.getElementById('research-tbody').innerHTML = rows.map(r => {
+      const diff = r.post !== null ? `+${r.post - r.pre}%` : '—';
+      return `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.pre}%</td>
+          <td>${r.u2}%</td>
+          <td>${r.post !== null ? `<strong>${r.post}%</strong>` : '<span style="color:var(--text-muted);">لم يُقدّم بعد</span>'}</td>
+          <td>${r.post !== null ? `<span class="badge badge-success">${diff}</span>` : '—'}</td>
+          <td><span class="badge ${r.cert.includes('✓') ? 'badge-success' : 'badge-amber'}">${r.cert}</span></td>
+        </tr>
+      `;
+    }).join('');
+
+    // Real downloadable UTF-8 BOM CSV for Excel/SPSS demo
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      const header = ['الاسم', 'الاختبار القبلي (%)', 'اختبار الوحدة 2 (%)', 'الاختبار البعدي (%)', 'مقدار التحسن (%)', 'الحالة'];
+      const csvRows = [header.join(',')];
+      rows.forEach(r => {
+        const diff = r.post !== null ? (r.post - r.pre) : '';
+        csvRows.push([`"${r.name}"`, r.pre, r.u2, r.post ?? '', diff, `"${r.cert}"`].join(','));
+      });
+      const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'tamayuz-research-results.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      Tamayuz.toast('تم تصدير ملف نتائج الدراسة (CSV) جاهزاً لبرنامج Excel / SPSS');
+    });
+  </script>
+</body>
+</html>

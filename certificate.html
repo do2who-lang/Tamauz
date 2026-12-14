@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شهادة إتمام الدورة | منصة تمايز</title>
+  <script>(function(){try{var t=localStorage.getItem('tamayuz_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Top Controls (Hidden when printing PDF) -->
+      <div class="no-print" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:24px;">
+        <div>
+          <span class="badge badge-success">شهادة معتمدة قابلة للطباعة والحفظ كـ PDF</span>
+          <h1 style="margin:6px 0 0; font-size:1.55rem; color:var(--teal-dark);">شهادة إتمام البرنامج التدريبي</h1>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <input type="text" id="cert-name-input" class="form-input" style="width:220px; padding:9px 14px;" placeholder="تعديل الاسم للمعاينة...">
+          <button type="button" class="btn btn-primary" onclick="window.print()">طباعة / حفظ كـ PDF</button>
+          <a href="dashboard.html" class="btn btn-outline">مسار الدورة</a>
+        </div>
+      </div>
+
+      <!-- Printable Arabic RTL Certificate -->
+      <section class="cert-frame" aria-label="شهادة إتمام الدورة التدريبية">
+        <div class="cert-inner">
+          <img src="assets/logo.png" alt="شعار منصة تمايز" class="cert-logo">
+          <div style="font-size:0.9rem; font-weight:700; color:var(--teal-main); letter-spacing:0.3px;">
+            مشروع المنحة البحثية في التربية الخاصة والتعليم الدامج
+          </div>
+
+          <h2 class="cert-title">شهادة إتمام دورة تدريبية</h2>
+          <p style="margin:10px 0 4px; font-size:1.05rem; color:var(--text-body);">
+            تشهد إدارة منصة <strong>تمايز التعليمية</strong> بأن المتدرب/ة:
+          </p>
+
+          <div class="cert-name" id="cert-display-name">أ. سارة العتيبي</div>
+
+          <p style="max-width:650px; margin:8px auto 16px; font-size:1.05rem; color:var(--text-body); line-height:1.85;">
+            قد أتمّ/ت بنجاح جميع متطلبات البرنامج التدريبي التفاعلي:
+            <br>
+            <strong style="font-size:1.2rem; color:var(--teal-dark);">«الكفايات المهنية للمعلمين في التربية الخاصة والتعليم الدامج»</strong>
+            <br>
+            واجتاز/ت اختبارات الوحدات والاختبار النهائي بنسبة <strong id="cert-score">92%</strong> بنجاح.
+          </p>
+
+          <div style="display:flex; justify-content:center; gap:28px; flex-wrap:wrap; margin-top:18px; font-size:0.9rem; color:var(--text-muted);">
+            <span>تاريخ الإصدار: <strong style="color:var(--teal-dark);" id="cert-date">14 ديسمبر 2026</strong></span>
+            <span>رمز التحقق: <strong style="color:var(--teal-dark); direction:ltr; display:inline-block;">TMZ-2026-8419</strong></span>
+          </div>
+
+          <div class="cert-sigs">
+            <div>
+              <div class="cert-sig-line"></div>
+              <strong style="color:var(--teal-dark); display:block;">الباحث الرئيسي للمشروع</strong>
+              <span style="font-size:0.82rem; color:var(--text-muted);">مشروع المنحة البحثية</span>
+            </div>
+            <div>
+              <div style="width:68px; height:68px; border-radius:50%; border:2.5px solid var(--amber); background:var(--amber-soft); color:var(--teal-dark); display:grid; place-items:center; margin:0 auto; font-weight:800; font-size:0.75rem; line-height:1.2;">
+                ختم<br>تمايز
+              </div>
+            </div>
+            <div>
+              <div class="cert-sig-line"></div>
+              <strong style="color:var(--teal-dark); display:block;">الفريق العلمي للتدريب</strong>
+              <span style="font-size:0.82rem; color:var(--text-muted);">د. طارق • د. مالك</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    Tamayuz.renderChrome('certificate');
+
+    const s = Tamayuz.getState();
+    const nameEl = document.getElementById('cert-display-name');
+    const nameInput = document.getElementById('cert-name-input');
+    nameEl.textContent = s.traineeName;
+    nameInput.value = s.traineeName;
+    document.getElementById('cert-score').textContent = (s.postScore || 92) + '%';
+    document.getElementById('cert-date').textContent = s.completionDate;
+
+    nameInput.addEventListener('input', (e) => {
+      const val = e.target.value.trim() || 'أ. سارة العتيبي';
+      nameEl.textContent = val;
+      Tamayuz.saveState({ traineeName: val });
+    });
+  </script>
+</body>
+</html>
