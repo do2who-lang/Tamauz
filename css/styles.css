@@ -94,6 +94,7 @@ body {
   display: flex;
   flex-direction: column;
   padding-bottom: 86px; /* room for floating demo journey bar */
+  overflow-x: clip;
 }
 
 a {
@@ -359,7 +360,7 @@ img {
   margin: auto;
   padding: 0;
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   gap: 0;
   align-items: stretch;
   overflow: hidden;
@@ -838,7 +839,7 @@ img {
   border-radius: 30px;
   overflow: hidden;
   display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
   align-items: stretch;
   margin-bottom: 24px;
   box-shadow: var(--shadow-md);
@@ -966,7 +967,7 @@ img {
 
 .unit-grid {
   display: grid;
-  grid-template-columns: 330px 1fr;
+  grid-template-columns: 330px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
   margin-bottom: 24px;
@@ -1096,11 +1097,12 @@ img {
   border-radius: var(--radius-lg);
   padding: 28px;
   box-shadow: var(--shadow-sm);
+  min-width: 0;
 }
 
 .overview-top {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 24px;
   align-items: center;
   margin-bottom: 24px;
@@ -1226,13 +1228,13 @@ img {
 /* ---------- Interactive Lesson Player ---------- */
 .lesson-layout {
   display: grid;
-  grid-template-columns: 310px 1fr;
+  grid-template-columns: 310px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
 
 .lesson-layout.theater-mode {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .lesson-layout.theater-mode .lesson-aside {
@@ -1245,6 +1247,8 @@ img {
   border-radius: var(--radius-lg);
   padding: 32px 34px;
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .lesson-topbar {
@@ -1416,7 +1420,7 @@ img {
 /* Callout Highlight */
 .stat-callout {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 18px;
   align-items: center;
   background: var(--bg-soft-sand);
@@ -1700,7 +1704,7 @@ h2 .en-speak-btn svg {
 
 .rti-visuals-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 22px;
   align-items: center;
 }
@@ -1711,6 +1715,7 @@ h2 .en-speak-btn svg {
   border-radius: 20px;
   padding: 20px 18px;
   box-shadow: var(--shadow-sm);
+  min-width: 0;
 }
 
 .rti-box-label {
@@ -1744,7 +1749,9 @@ h2 .en-speak-btn svg {
   justify-content: space-between;
   gap: 10px;
   box-shadow: var(--shadow-sm);
-  white-space: nowrap;
+  white-space: normal;
+  text-align: right;
+  max-width: 100%;
 }
 
 .rti-tier-btn:hover {
@@ -1785,6 +1792,7 @@ h2 .en-speak-btn svg {
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: 0;
 }
 
 .pie-wrap {
@@ -2092,12 +2100,14 @@ h2 .en-speak-btn svg {
   display: inline-block;
   font-weight: 600;
   color: var(--text-muted);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 @media (max-width: 768px) {
   .ld-types-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2502,6 +2512,7 @@ h2 .en-speak-btn svg {
   position: fixed;
   top: 90px;
   left: 24px;
+  max-width: calc(100vw - 48px);
   background: var(--teal-dark);
   color: #fff;
   padding: 14px 20px;
@@ -2535,22 +2546,68 @@ h2 .en-speak-btn svg {
   .lesson-layout,
   .overview-top,
   .rti-visuals-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .stages-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .bento-stats {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .outcomes-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+  .header-inner {
+    gap: 10px;
+    min-height: 64px;
+  }
+  .brand-logo {
+    height: 40px;
+  }
+  .user-pill {
+    padding: 4px 10px 4px 6px;
+    font-size: 0.82rem;
+    gap: 6px;
+  }
+  .user-pill span:not(.user-avatar) {
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .nav-links {
     display: none;
+  }
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+  .stat-callout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+  .stat-callout-num {
+    justify-self: start;
+    font-size: 1.45rem;
+    white-space: normal;
+  }
+  .rti-studio {
+    padding: 16px;
+  }
+  .video-player-card {
+    padding: 14px;
+  }
+  .term-en {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .bento-stats,
   .overview-stats,
@@ -2560,7 +2617,7 @@ h2 .en-speak-btn svg {
   .cert-sigs,
   .rti-detail-meta,
   .stages-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .rti-tier-3, .rti-tier-2, .rti-tier-1 {
     width: 100%;
@@ -2577,7 +2634,10 @@ h2 .en-speak-btn svg {
   }
   .lesson-canvas,
   .cert-inner {
-    padding: 22px 18px;
+    padding: 20px 16px;
+  }
+  .unit-hero-text {
+    padding: 26px 20px;
   }
   .login-page {
     padding: 16px 14px 96px;
@@ -3461,7 +3521,7 @@ h2 .en-speak-btn svg {
   .compare-2col,
   .ecc-grid,
   .timeline-3col {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
