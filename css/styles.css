@@ -178,7 +178,6 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding-bottom: 80px; /* room for floating demo journey bar */
   overflow-x: clip;
 }
 
@@ -2538,65 +2537,6 @@ h2 .en-speak-btn svg {
   flex-wrap: wrap;
   gap: 16px;
   font-size: 0.88rem;
-}
-
-/* ---------- Floating Demo Presentation Bar ---------- */
-.demo-dock {
-  position: fixed;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 999;
-  background: rgba(24, 58, 62, 0.95);
-  backdrop-filter: blur(12px);
-  color: #fff;
-  padding: 8px 12px;
-  border-radius: var(--radius-pill);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  max-width: calc(100vw - 24px);
-  overflow-x: auto;
-}
-
-.demo-dock-label {
-  font-size: 0.76rem;
-  font-weight: 800;
-  color: var(--amber);
-  padding: 0 8px 0 4px;
-  white-space: nowrap;
-}
-
-.dock-link {
-  padding: 5px 10px;
-  border-radius: var(--radius-pill);
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.86);
-  white-space: nowrap;
-  transition: var(--transition);
-  border: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-.dock-link:hover {
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-}
-
-.dock-link.active {
-  background: var(--amber);
-  color: var(--teal-dark);
-}
-
-.dock-reset {
-  border-right: 1px solid rgba(255, 255, 255, 0.2);
-  margin-right: 4px;
-  padding-right: 12px;
-  color: #F8C58B;
 }
 
 /* ---------- Toast Notification ---------- */

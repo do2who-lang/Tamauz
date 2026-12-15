@@ -695,32 +695,6 @@ window.Tamayuz = {
       `;
     }
 
-    // Floating Presentation Dock for effortless customer walkthrough
-    if (!document.querySelector('.demo-dock')) {
-      const dock = document.createElement('nav');
-      dock.className = 'demo-dock';
-      dock.setAttribute('aria-label', 'شريط استعراض خطوات الرحلة');
-      const items = [
-        { id: 'login', href: 'index.html', label: '1. الدخول' },
-        { id: 'dashboard', href: 'dashboard.html', label: '2. مسار الدورة' },
-        { id: 'pretest', href: 'pre-test.html', label: '3. الاختبار القبلي' },
-        { id: 'unit', href: 'unit.html', label: '4. الوحدة الثانية' },
-        { id: 'lesson', href: 'lesson.html', label: '5. المحور التفاعلي' },
-        { id: 'quiz', href: 'quiz.html?mode=unit2', label: '6. اختبار الوحدة' },
-        { id: 'final', href: 'quiz.html?mode=final', label: '7. النهائي (البعدي)' },
-        { id: 'certificate', href: 'certificate.html', label: '8. الشهادة' },
-        { id: 'researcher', href: 'researcher.html', label: 'لوحة الباحث' }
-      ];
-      dock.innerHTML = `
-        <span class="demo-dock-label">مسار العرض:</span>
-        ${items.map(i => `<a href="${i.href}" class="dock-link ${activePage === i.id ? 'active' : ''}">${i.label}</a>`).join('')}
-        <button type="button" class="dock-link" data-open-guide>دليل ومحاكاة</button>
-        <button type="button" class="dock-link dock-reset" id="dock-reset-btn">إعادة ضبط</button>
-      `;
-      document.body.appendChild(dock);
-      document.getElementById('dock-reset-btn').addEventListener('click', () => this.resetDemo());
-    }
-
     this._mountOverlays();
     this._bindGlobalInteractions();
     this._bindThemeButtons();
