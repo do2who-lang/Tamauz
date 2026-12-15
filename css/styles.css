@@ -5470,13 +5470,14 @@ body.quiz-focus-mode {
 }
 
 .pass-wrap .form-input {
-  padding-inline-end: 44px;
+  padding-left: 14px;
+  padding-right: 44px;
 }
 
 .pass-toggle {
   position: absolute;
   top: 50%;
-  inset-inline-end: 8px;
+  right: 8px;
   transform: translateY(-50%);
   width: 32px;
   height: 32px;
