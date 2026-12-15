@@ -1195,3 +1195,262 @@ window.UNIT2_CONTENT = {
     `
   }
 };
+
+
+/* ==========================================================
+   رسوم توضيحية مخصصة (RTL SVG Diagrams) للمحاور 2–8
+   (المحور الأول يحتوي على هرم ومخطط RTI التفاعلي)
+   ========================================================== */
+window.UNIT2_DIAGRAMS = {
+  adhd: {
+    targetSection: 'adhd-concept',
+    caption: 'الأنماط الثلاثة لاضطراب نقص الانتباه وفرط الحركة (ADHD) وفق الدليل التشخيصي DSM-5',
+    svg: `<svg class="diagram" viewBox="0 0 660 235" role="img" aria-label="أنماط اضطراب نقص الانتباه وفرط الحركة الثلاثة">
+      <rect x="10" y="10" width="640" height="215" rx="16" fill="none" stroke="var(--line-2)" stroke-dasharray="5 5"/>
+      <text x="330" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">ثلاثة أنماط، واضطراب واحد</text>
+      <g>
+        <rect x="438" y="62" width="186" height="140" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+        <circle cx="531" cy="92" r="15" fill="var(--sky)"/><text x="531" y="97" text-anchor="middle" font-size="13" fill="#fff">أ</text>
+        <text x="531" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">نقص الانتباه</text>
+        <text x="531" y="146" text-anchor="middle" font-size="11" fill="var(--muted)">تشتت · نسيان · فقدان الأدوات</text>
+        <text x="531" y="166" text-anchor="middle" font-size="11" fill="var(--muted)">ضعف التنظيم وإكمال المهام</text>
+        <text x="531" y="186" text-anchor="middle" font-size="11" fill="var(--muted)">لا يشترط فرط الحركة</text>
+      </g>
+      <g>
+        <rect x="237" y="62" width="186" height="140" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+        <circle cx="330" cy="92" r="15" fill="var(--accent)"/><text x="330" y="97" text-anchor="middle" font-size="13" fill="#fff">ب</text>
+        <text x="330" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">فرط الحركة والاندفاعية</text>
+        <text x="330" y="146" text-anchor="middle" font-size="11" fill="var(--muted)">تململ · عدم انتظار الدور</text>
+        <text x="330" y="166" text-anchor="middle" font-size="11" fill="var(--muted)">مقاطعة · كلام مفرط</text>
+        <text x="330" y="186" text-anchor="middle" font-size="11" fill="var(--muted)">حركة مستمرة</text>
+      </g>
+      <g>
+        <rect x="36" y="62" width="186" height="140" rx="13" fill="var(--accent2-soft)" stroke="var(--accent-2)"/>
+        <circle cx="129" cy="92" r="15" fill="var(--brand)"/><text x="129" y="97" text-anchor="middle" font-size="13" fill="#fff">ج</text>
+        <text x="129" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">النمط المشترك</text>
+        <text x="129" y="146" text-anchor="middle" font-size="11" fill="var(--muted)">اجتماع أعراض (أ) و(ب)</text>
+        <text x="129" y="166" text-anchor="middle" font-size="11" fill="var(--muted)">الأكثر شيوعاً في العيادات</text>
+        <text x="129" y="186" text-anchor="middle" font-size="11" fill="var(--muted)">يحتاج خطة متكاملة</text>
+      </g>
+    </svg>`
+  },
+  ebd: {
+    targetSection: 'ebd-intervention',
+    caption: 'دورة تحليل السلوك الوظيفي ABC: المقدمة (Antecedent) ← السلوك (Behavior) ← النتيجة (Consequence)',
+    svg: `<svg class="diagram" viewBox="0 0 680 260" role="img" aria-label="دورة تحليل السلوك ABC">
+      <defs><marker id="arrowABC" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="var(--accent)"/></marker></defs>
+      <g>
+        <rect x="470" y="60" width="180" height="100" rx="14" fill="var(--sky-soft)" stroke="var(--sky)"/>
+        <text x="560" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">المقدمة</text>
+        <text x="560" y="107" text-anchor="middle" font-size="10.5" fill="var(--muted)">Antecedent</text>
+        <text x="560" y="130" text-anchor="middle" font-size="11" fill="var(--ink-2)">ما حدث قبل السلوك؟</text>
+        <text x="560" y="147" text-anchor="middle" font-size="11" fill="var(--ink-2)">مهمة صعبة · ضوضاء · تعليمات</text>
+      </g>
+      <g>
+        <rect x="250" y="60" width="180" height="100" rx="14" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="340" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">السلوك</text>
+        <text x="340" y="107" text-anchor="middle" font-size="10.5" fill="var(--muted)">Behavior</text>
+        <text x="340" y="130" text-anchor="middle" font-size="11" fill="var(--ink-2)">ماذا فعل الطالب بدقة؟</text>
+        <text x="340" y="147" text-anchor="middle" font-size="11" fill="var(--ink-2)">وصف قابل للملاحظة لا تفسير</text>
+      </g>
+      <g>
+        <rect x="30" y="60" width="180" height="100" rx="14" fill="var(--accent2-soft)" stroke="var(--accent-2)"/>
+        <text x="120" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">النتيجة</text>
+        <text x="120" y="107" text-anchor="middle" font-size="10.5" fill="var(--muted)">Consequence</text>
+        <text x="120" y="130" text-anchor="middle" font-size="11" fill="var(--ink-2)">ماذا حدث بعده؟</text>
+        <text x="120" y="147" text-anchor="middle" font-size="11" fill="var(--ink-2)">انتباه · هروب · إحساس</text>
+      </g>
+      <g stroke="var(--accent)" stroke-width="1.6" fill="none" marker-end="url(#arrowABC)">
+        <path d="M462 110 L438 110"/><path d="M242 110 L218 110"/>
+        <path d="M120 170 C120 215 340 215 340 170" stroke-dasharray="4 4"/>
+      </g>
+      <text x="340" y="238" text-anchor="middle" font-size="11" fill="var(--muted)">نبحث عن وظيفة السلوك: ما الذي يحصل عليه الطالب أو يهرب منه؟ ثم نعلّم بديلاً يحقق الوظيفة نفسها.</text>
+    </svg>`
+  },
+  comm: {
+    targetSection: 'comm-levelt',
+    caption: 'مراحل إنتاج الكلام الأربع وفق نموذج ليفيلت (Levelt) لتحديد موضع الصعوبة بدقة',
+    svg: `<svg class="diagram" viewBox="0 0 690 250" role="img" aria-label="مراحل إنتاج الكلام الأربع وفق نموذج ليفيلت">
+      <defs><marker id="arrowL" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="var(--line-2)"/></marker></defs>
+      <text x="345" y="28" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">من الفكرة إلى الصوت: أربع مراحل</text>
+      <g font-size="11">
+        <g><rect x="520" y="55" width="150" height="120" rx="13" fill="var(--brand-soft)" stroke="var(--brand)"/>
+          <circle cx="595" cy="82" r="14" fill="var(--brand)"/><text x="595" y="87" text-anchor="middle" font-size="12" fill="#fff">١</text>
+          <text x="595" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">تكوين الفكرة</text>
+          <text x="595" y="132" text-anchor="middle" font-size="9.5" fill="var(--muted)">Conceptualization</text>
+          <text x="595" y="152" text-anchor="middle" fill="var(--ink-2)">تحديد المعنى المراد</text>
+          <text x="595" y="167" text-anchor="middle" fill="var(--ink-2)">التعبير عنه</text></g>
+        <g><rect x="355" y="55" width="150" height="120" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+          <circle cx="430" cy="82" r="14" fill="var(--accent-2)"/><text x="430" y="87" text-anchor="middle" font-size="12" fill="#fff">٢</text>
+          <text x="430" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">الترميز اللغوي</text>
+          <text x="430" y="132" text-anchor="middle" font-size="9.5" fill="var(--muted)">Lexical Encoding</text>
+          <text x="430" y="152" text-anchor="middle" fill="var(--ink-2)">اختيار الكلمات</text>
+          <text x="430" y="167" text-anchor="middle" fill="var(--ink-2)">وتنظيمها نحوياً</text></g>
+        <g><rect x="190" y="55" width="150" height="120" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+          <circle cx="265" cy="82" r="14" fill="var(--accent)"/><text x="265" y="87" text-anchor="middle" font-size="12" fill="#fff">٣</text>
+          <text x="265" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">الترميز الصوتي</text>
+          <text x="265" y="132" text-anchor="middle" font-size="9.5" fill="var(--muted)">Phonological Encoding</text>
+          <text x="265" y="152" text-anchor="middle" fill="var(--ink-2)">تحويل الكلمات</text>
+          <text x="265" y="167" text-anchor="middle" fill="var(--ink-2)">إلى أصوات مرتبة</text></g>
+        <g><rect x="25" y="55" width="150" height="120" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+          <circle cx="100" cy="82" r="14" fill="#2f7783"/><text x="100" y="87" text-anchor="middle" font-size="12" fill="#fff">٤</text>
+          <text x="100" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">التنفيذ الحركي</text>
+          <text x="100" y="132" text-anchor="middle" font-size="9.5" fill="var(--muted)">Articulation</text>
+          <text x="100" y="152" text-anchor="middle" fill="var(--ink-2)">حركات أعضاء النطق</text>
+          <text x="100" y="167" text-anchor="middle" fill="var(--ink-2)">لإنتاج الكلام</text></g>
+      </g>
+      <g stroke="var(--line-2)" stroke-width="1.4" marker-end="url(#arrowL)"><path d="M515 115 L510 115"/><path d="M350 115 L345 115"/><path d="M185 115 L180 115"/></g>
+      <text x="345" y="215" text-anchor="middle" font-size="11" fill="var(--muted)">الاضطراب قد يقع في أي مرحلة؛ لذلك يبدأ التقييم من تحديد أين تنكسر السلسلة.</text>
+    </svg>`
+  },
+  dhh: {
+    targetSection: 'dhh-136',
+    caption: 'المسار الزمني لقاعدة 1-3-6 للكشف المبكر والتدخل لدى الأطفال الصم وضعاف السمع',
+    svg: `<svg class="diagram" viewBox="0 0 680 265" role="img" aria-label="قاعدة 1-3-6 للكشف عن ضعف السمع">
+      <text x="340" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">قاعدة 1-3-6: كل شهر يصنع فرقاً</text>
+      <line x1="590" y1="115" x2="80" y2="115" stroke="var(--line-2)" stroke-width="2"/>
+      <g><circle cx="575" cy="115" r="28" fill="var(--brand)"/><text x="575" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">1</text>
+        <text x="575" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">الشهر الأول</text>
+        <text x="575" y="188" text-anchor="middle" font-size="10.5" fill="var(--muted)">فحص السمع الأولي</text>
+        <text x="575" y="205" text-anchor="middle" font-size="10.5" fill="var(--muted)">لكل مولود</text></g>
+      <g><circle cx="355" cy="115" r="28" fill="var(--accent)"/><text x="355" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3</text>
+        <text x="355" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">خلال 3 أشهر</text>
+        <text x="355" y="188" text-anchor="middle" font-size="10.5" fill="var(--muted)">تقييم تشخيصي شامل</text>
+        <text x="355" y="205" text-anchor="middle" font-size="10.5" fill="var(--muted)">إن لم ينجح الفحص</text></g>
+      <g><circle cx="135" cy="115" r="28" fill="#2f7783"/><text x="135" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">6</text>
+        <text x="135" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">خلال 6 أشهر</text>
+        <text x="135" y="188" text-anchor="middle" font-size="10.5" fill="var(--muted)">بدء التدخل المبكر</text>
+        <text x="135" y="205" text-anchor="middle" font-size="10.5" fill="var(--muted)">والبرامج الأسرية</text></g>
+      <text x="340" y="245" text-anchor="middle" font-size="10.5" fill="var(--muted)">الهدف: تشخيص مبكر وتدخل مبكر خلال الأشهر الستة الأولى من العمر.</text>
+    </svg>`
+  },
+  vi: {
+    targetSection: 'vi-anatomy',
+    caption: 'مقطع تشريحي مبسط للعين يوضح مسار الضوء من القرنية حتى العصب البصري',
+    svg: `<svg class="diagram" viewBox="0 0 700 330" role="img" aria-label="مقطع تشريحي مبسط للعين">
+      <text x="350" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">العين: ثلاث طبقات ومسار للضوء</text>
+      <ellipse cx="350" cy="170" rx="148" ry="108" fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="2"/>
+      <path d="M232 96 Q350 62 468 96" fill="none" stroke="var(--brand)" stroke-width="2" opacity="0.4"/>
+      <path d="M202 170 Q232 92 350 62 Q468 92 498 170 Q468 248 350 278 Q232 248 202 170" fill="none" stroke="var(--brand)" stroke-width="3"/>
+      <path d="M240 110 Q350 80 460 110" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4"/>
+      <ellipse cx="255" cy="170" rx="20" ry="44" fill="var(--sky-soft)" stroke="#2f7783" stroke-width="2"/>
+      <ellipse cx="300" cy="170" rx="15" ry="40" fill="var(--accent2-soft)" stroke="var(--accent-2)" stroke-width="2"/>
+      <circle cx="350" cy="170" r="16" fill="var(--surface)" stroke="var(--line-2)"/>
+      <circle cx="350" cy="170" r="7" fill="var(--brand)"/>
+      <path d="M486 190 Q530 200 560 226" fill="none" stroke="#b07a3a" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="470" cy="145" r="9" fill="var(--accent)" opacity="0.85"/>
+      <g stroke="var(--line-2)" stroke-width="1" stroke-dasharray="3 3">
+        <path d="M238 112 L150 70"/><path d="M258 170 L150 170"/><path d="M302 128 L300 70"/>
+        <path d="M462 118 L560 70"/><path d="M470 145 L570 140"/><path d="M535 214 L610 250"/>
+      </g>
+      <g font-size="11.5" fill="var(--ink-2)">
+        <text x="145" y="64" text-anchor="end">القرنية</text><text x="145" y="176" text-anchor="end">القزحية والحدقة</text>
+        <text x="300" y="62" text-anchor="middle">العدسة</text><text x="565" y="64" text-anchor="start">الشبكية</text>
+        <text x="575" y="144" text-anchor="start">البقعة الصفراء</text><text x="615" y="256" text-anchor="start">العصب البصري</text>
+      </g>
+      <text x="350" y="312" text-anchor="middle" font-size="10.5" fill="var(--muted)">الضوء ← القرنية ← الحدقة ← العدسة ← الشبكية ← العصب البصري ← الدماغ</text>
+    </svg>`
+  },
+  asd: {
+    targetSection: 'asd-dsm5',
+    caption: 'مجالا أعراض اضطراب طيف التوحد (ASD) وفق الدليل التشخيصي DSM-5',
+    svg: `<svg class="diagram" viewBox="0 0 660 300" role="img" aria-label="مجالا أعراض طيف التوحد وفق DSM-5">
+      <text x="330" y="28" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">طيف التوحد: مجالان يلتقيان</text>
+      <circle cx="250" cy="160" r="108" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="1.5" opacity="0.9"/>
+      <circle cx="410" cy="160" r="108" fill="var(--accent2-soft)" stroke="var(--accent-2)" stroke-width="1.5" opacity="0.9"/>
+      <text x="190" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">التواصل والتفاعل</text>
+      <text x="190" y="155" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">الاجتماعي</text>
+      <text x="190" y="178" text-anchor="middle" font-size="10" fill="var(--muted)">تبادل انفعالي · غير لفظي</text>
+      <text x="190" y="194" text-anchor="middle" font-size="10" fill="var(--muted)">بناء العلاقات · سياقات</text>
+      <text x="470" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">السلوك والاهتمامات</text>
+      <text x="470" y="155" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">المقيدة والمتكررة</text>
+      <text x="470" y="178" text-anchor="middle" font-size="10" fill="var(--muted)">حركات نمطية · إصرار على الروتين</text>
+      <text x="470" y="194" text-anchor="middle" font-size="10" fill="var(--muted)">اهتمامات شديدة · حسّية</text>
+      <text x="330" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="var(--brand)">طيف</text>
+      <text x="330" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="var(--brand)">التوحد</text>
+      <text x="330" y="286" text-anchor="middle" font-size="10" fill="var(--muted)">يجب ظهور قصور في المجال الأول + عرضين على الأقل من المجال الثاني، مع تأثير وظيفي مبكر.</text>
+    </svg>`
+  },
+  smd: {
+    targetSection: 'smd-adulthood',
+    caption: 'مبادئ الرشد المدعوم (Supported Adulthood) الثلاثة لتمكين ذوي الإعاقات الشديدة والمتعددة',
+    svg: `<svg class="diagram" viewBox="0 0 660 240" role="img" aria-label="مبادئ الرشد المدعوم الثلاثة">
+      <text x="330" y="30" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">الرشد المدعوم: ثلاثة مبادئ</text>
+      <g>
+        <rect x="438" y="55" width="186" height="140" rx="14" fill="var(--brand-soft)" stroke="var(--brand)"/>
+        <circle cx="531" cy="90" r="19" fill="var(--brand)"/><text x="531" y="96" text-anchor="middle" font-size="13" fill="#fff">١</text>
+        <text x="531" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">الاستقلالية الذاتية</text>
+        <text x="531" y="152" text-anchor="middle" font-size="10.5" fill="var(--muted)">اتخاذ القرارات</text>
+        <text x="531" y="170" text-anchor="middle" font-size="10.5" fill="var(--muted)">وإدارة شؤون الحياة</text>
+      </g>
+      <g>
+        <rect x="237" y="55" width="186" height="140" rx="14" fill="var(--accent2-soft)" stroke="var(--accent-2)"/>
+        <circle cx="330" cy="90" r="19" fill="var(--accent)"/><text x="330" y="96" text-anchor="middle" font-size="13" fill="#fff">٢</text>
+        <text x="330" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">الانتماء للمجتمع</text>
+        <text x="330" y="152" text-anchor="middle" font-size="10.5" fill="var(--muted)">مشاركة حقيقية</text>
+        <text x="330" y="170" text-anchor="middle" font-size="10.5" fill="var(--muted)">واندماج اجتماعي</text>
+      </g>
+      <g>
+        <rect x="36" y="55" width="186" height="140" rx="14" fill="var(--sky-soft)" stroke="var(--sky)"/>
+        <circle cx="129" cy="90" r="19" fill="#2f7783"/><text x="129" y="96" text-anchor="middle" font-size="13" fill="#fff">٣</text>
+        <text x="129" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">فرص النمو والتغيير</text>
+        <text x="129" y="152" text-anchor="middle" font-size="10.5" fill="var(--muted)">التعلم والتطور</text>
+        <text x="129" y="170" text-anchor="middle" font-size="10.5" fill="var(--muted)">وتحقيق الإمكانات</text>
+      </g>
+    </svg>`
+  }
+};
+
+/* ==========================================================
+   بطاقات المفاهيم ثلاثية الأبعاد (3D Flip Flashcards) لكل محور
+   ========================================================== */
+window.UNIT2_FLASHCARDS = {
+  ld: [
+    { front: 'عسر القراءة', sub: 'Dyslexia', back: 'صعوبة في التعرف على الكلمات وفك الرموز والتهجئة والطلاقة والفهم، ترتبط غالباً بالمعالجة الصوتية.' },
+    { front: 'عسر الحساب', sub: 'Dyscalculia', back: 'صعوبة في فهم المفاهيم الرياضية والأعداد والتسلسل والعلاقات المكانية والعمليات المجردة.' },
+    { front: 'الاستجابة للتدخل', sub: 'Response to Intervention', back: 'نموذج متدرج يقدم تعليماً وتدخلات متزايدة الكثافة ويراقب استجابة الطالب بالبيانات قبل قرار التشخيص.' },
+    { front: 'الوظائف التنفيذية', sub: 'Executive Functions', back: 'عمليات معرفية عليا مثل التخطيط والتنظيم ومراقبة الأداء وكفّ الاستجابة، كثيراً ما تتأثر في صعوبات التعلم.' }
+  ],
+  adhd: [
+    { front: 'ADHD', sub: 'Attention-Deficit/Hyperactivity Disorder', back: 'اضطراب نمائي عصبي يبدأ في الطفولة ويتميز بنقص انتباه و/أو فرط حركة واندفاعية يؤثر في الأداء اليومي.' },
+    { front: 'الاندفاعية', sub: 'Impulsivity', back: 'الميل إلى التصرف قبل التفكير، مثل مقاطعة الآخرين أو عدم انتظار الدور، وقد يشكل خطراً على السلامة.' },
+    { front: 'العلاج المتكامل', sub: 'Multimodal Treatment', back: 'جمع التدخل الدوائي (عند الحاجة) والسلوكي ودعم الأسرة والمدرسة ضمن خطة واحدة منسقة.' },
+    { front: 'فترات الحركة المخططة', sub: 'Movement Breaks', back: 'فرص حركية مقصودة ومنظمة تساعد على تنظيم الانتباه، بدلاً من عقاب التململ.' }
+  ],
+  ebd: [
+    { front: 'EBD', sub: 'Emotional and Behavioral Disorders', back: 'صعوبات مستمرة في التحكم بالمشاعر أو السلوك أو العلاقات تؤثر في التعلم، وتُعد مفهوماً تربوياً لا تشخيصاً مستقلاً.' },
+    { front: 'FBA', sub: 'Functional Behavior Assessment', back: 'عملية منظمة لفهم وظيفة السلوك من خلال السوابق والنتائج، تُستخدم لبناء خطة تدخل فردية.' },
+    { front: 'السلوكيات الداخلية', sub: 'Internalizing Behaviors', back: 'مشكلات موجهة للداخل مثل القلق والاكتئاب والانسحاب الاجتماعي، وقد تكون أقل ظهوراً لكنها خطيرة.' },
+    { front: 'PBIS', sub: 'Positive Behavioral Interventions', back: 'إطار متدرج للوقاية والدعم السلوكي الإيجابي على مستوى المدرسة والصف والفرد.' }
+  ],
+  comm: [
+    { front: 'الترميز الصوتي', sub: 'Phonological Encoding', back: 'مرحلة تحويل الكلمات إلى تمثيلات صوتية وتحديد الأصوات وترتيبها قبل النطق.' },
+    { front: 'إعادة الصياغة', sub: 'Recasting', back: 'إعادة جملة الطفل الخاطئة بصياغة سليمة دون تغيير المعنى، لتقديم نموذج لغوي طبيعي.' },
+    { front: 'التواصل المعزز والبديل', sub: 'AAC', back: 'وسائل وأساليب تواصل بديلة أو مكملة للكلام، مثل الصور واللوحات والأجهزة الناطقة والإشارات.' },
+    { front: 'البراغماتية', sub: 'Pragmatics', back: 'الاستخدام الاجتماعي للغة: تبادل الأدوار، فهم السياق، واحترام قواعد الحوار.' }
+  ],
+  dhh: [
+    { front: 'قاعدة 1-3-6', sub: '1-3-6 Rule', back: 'فحص السمع في الشهر الأول، تقييم تشخيصي خلال 3 أشهر، وبدء التدخل المبكر خلال 6 أشهر.' },
+    { front: 'ثنائي اللغة وثنائي النمط', sub: 'Bilingual-Bimodal', back: 'نهج يجمع لغة الإشارة مع اللغة المكتوبة/المنطوقة لدعم الهوية والتواصل والتعلم الأكاديمي.' },
+    { front: 'لغة الإشارة', sub: 'Sign Language', back: 'نظام لغوي بصري مستقل بقواعد ونحو خاص، وليس ترجمة حرفية للغة المنطوقة.' },
+    { front: 'التواصل المتزامن', sub: 'Simultaneous Communication', back: 'الجمع بين الكلام الإشاري والكلام المنطوق في الوقت نفسه.' }
+  ],
+  vi: [
+    { front: 'FVA', sub: 'Functional Vision Assessment', back: 'تقييم كيفية استخدام الطالب لبقايا بصره في البيئة الواقعية، وتحت ظروف إضاءة ومسافات مختلفة.' },
+    { front: 'LMA', sub: 'Learning Media Assessment', back: 'تقييم يحدد الوسيلة الأنسب للتعلم: برايل، طباعة مكبرة، مواد سمعية، أو مزيج منها.' },
+    { front: 'ECC', sub: 'Expanded Core Curriculum', back: 'تسعة مجالات مهارية مكملة للمنهج الأكاديمي، تهدف إلى استقلالية الطالب الكفيف أو ضعيف البصر.' },
+    { front: 'CVI', sub: 'Cortical Visual Impairment', back: 'إعاقة بصرية ناتجة عن خلل في معالجة الرؤية بالدماغ مع سلامة العين تشريحياً.' }
+  ],
+  asd: [
+    { front: 'ASD', sub: 'Autism Spectrum Disorder', back: 'اضطراب نمائي عصبي يظهر مبكراً، ويتميز بقصور في التواصل والتفاعل الاجتماعي وأنماط سلوكية مقيدة ومتكررة.' },
+    { front: 'ADOS-2', sub: 'Autism Diagnostic Observation Schedule', back: 'أداة ملاحظة مباشرة من الأدوات المعيارية لتقييم أعراض طيف التوحد.' },
+    { front: 'PECS', sub: 'Picture Exchange Communication System', back: 'نظام تواصل بتبادل الصور يعلّم الشخص مبادرة التواصل الوظيفي عبر تبادل بطاقة صورة.' },
+    { front: 'القصص الاجتماعية', sub: 'Social Stories', back: 'نصوص قصيرة مبسطة تصف موقفاً اجتماعياً والتوقعات والسلوك المناسب، وتُستخدم لتعليم المهارات الاجتماعية.' }
+  ],
+  smd: [
+    { front: 'الإعاقات الشديدة والمتعددة', sub: 'Severe and Multiple Disabilities', back: 'اجتماع إعاقتين أو أكثر يؤثر جوهرياً في الحركة والتعلم والتواصل والاستقلالية، ويستدعي دعماً شاملاً.' },
+    { front: 'التقييم البديل', sub: 'Alternative Assessment', back: 'تقييم يعتمد على ملفات الإنجاز والأداء الميداني والملاحظة بدلاً من الاختبارات المعيارية غير المناسبة.' },
+    { front: 'تقييم التفضيلات', sub: 'Preference Assessment', back: 'إجراء منظم لتحديد المثيرات والأنشطة المحببة التي يمكن استخدامها كمعززات في التعلم.' },
+    { front: 'الرشد المدعوم', sub: 'Supported Adulthood', back: 'إطار يهدف إلى حياة راشدة مستقلة نسبياً من خلال دعم القرار والانتماء المجتمعي وفرص النمو.' }
+  ]
+};

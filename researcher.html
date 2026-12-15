@@ -5,63 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
   <title>لوحة الباحث وقياس الأثر | منصة تمايز</title>
-  <script>(function(){try{var t=localStorage.getItem('tamayuz_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <script src="js/boot.js"></script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <div id="app-header"></div>
 
-  <main class="main-content">
+  <main class="main-content" id="main-content">
     <div class="container">
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:22px;">
         <div>
-          <span class="badge badge-amber">معاينة خاصة بفريق الدراسة البحثية</span>
+          <span class="badge badge-amber" id="research-role-badge">معاينة خاصة بفريق الدراسة البحثية</span>
           <h1 style="margin:6px 0 0; font-size:1.65rem; color:var(--teal-dark);">لوحة الباحث — متابعة المتدربين وقياس الأثر (القبلي مقابل البعدي)</h1>
-          <p style="margin:4px 0 0; color:var(--text-muted); font-size:0.94rem;">تُظهر كيف تساعد المنصة فريق المنحة في إدارة الحسابات وتصدير البيانات الجاهزة للتحليل الإحصائي (Excel / SPSS).</p>
+          <p style="margin:4px 0 0; color:var(--text-muted); font-size:0.94rem;">مؤشرات حية محسوبة تلقائياً من عينة المشاركين + بيانات الجلسة الحالية، جاهزة للتصدير إلى Excel / SPSS.</p>
         </div>
-        <button type="button" id="export-csv-btn" class="btn btn-primary">
-          ⬇ تصدير بيانات الدراسة (CSV / Excel)
-        </button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="toggle-role-btn" class="btn btn-outline btn-sm"></button>
+          <button type="button" id="export-csv-btn" class="btn btn-primary">
+            ⬇ تصدير بيانات الدراسة (CSV / Excel)
+          </button>
+        </div>
       </div>
 
-      <!-- KPI Cards -->
-      <section class="bento-stats">
-        <div class="stat-card">
-          <div class="stat-icon">👥</div>
-          <div>
-            <span class="stat-label">عينة المتدربين المسجّلين</span>
-            <div class="stat-value">42 معلماً</div>
+      <!-- Dynamically Computed KPI Cards -->
+      <section class="bento-stats" id="research-kpis" aria-label="مؤشرات الدراسة البحثية"></section>
+
+      <!-- Per-Participant Paired Horizontal Pre/Post Bar Chart + SVG Completion Donut -->
+      <section class="research-analytics-grid">
+        <article class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h2 style="margin:0; font-size:1.15rem; color:var(--teal-dark);">الفروق الفردية بين القبلي والبعدي</h2>
+              <span style="font-size:0.82rem; color:var(--text-muted);">درجة كل مشارك من 100 ومقدار التحسن المعرفي</span>
+            </div>
+            <div style="display:flex; gap:14px; font-size:0.8rem; font-weight:700;">
+              <span style="display:flex; align-items:center; gap:5px;"><span style="width:10px; height:10px; border-radius:3px; background:var(--bar-pre-bg); display:inline-block;"></span> قبلي</span>
+              <span style="display:flex; align-items:center; gap:5px;"><span style="width:10px; height:10px; border-radius:3px; background:var(--bar-post-bg); display:inline-block;"></span> بعدي</span>
+            </div>
           </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">📉</div>
+          <div class="pair-chart" id="pair-chart"></div>
+          <div class="chart-foot" id="pair-chart-foot"></div>
+        </article>
+
+        <article class="card">
           <div>
-            <span class="stat-label">متوسط الاختبار القبلي</span>
-            <div class="stat-value">54%</div>
+            <h2 style="margin:0; font-size:1.15rem; color:var(--teal-dark);">توزيع حالات الإنجاز</h2>
+            <span style="font-size:0.82rem; color:var(--text-muted);">حالة المشاركين في استيفاء متطلبات البرنامج</span>
           </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon amber">📈</div>
-          <div>
-            <span class="stat-label">متوسط الاختبار البعدي</span>
-            <div class="stat-value" style="color:var(--success);">88%</div>
-          </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon amber">✨</div>
-          <div>
-            <span class="stat-label">متوسط التحسن المعرفي</span>
-            <div class="stat-value" style="color:var(--success);">+34%</div>
-          </div>
-        </div>
+          <div class="donut-wrap" id="status-donut"></div>
+          <div class="chart-foot" id="donut-foot"></div>
+        </article>
       </section>
 
-      <!-- Visual Comparison Chart -->
+      <!-- Domain Comparison Chart -->
       <section class="card" style="margin-bottom:24px;">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:8px;">
           <div>
             <h2 style="margin:0; font-size:1.2rem; color:var(--teal-dark);">مقارنة متوسط الدرجات (القبلي مقابل البعدي) حسب محاور البرنامج</h2>
-            <span style="font-size:0.84rem; color:var(--text-muted);">بيانات تمثيلية لتوضيح شكل التقرير التحليلي لفريق البحث</span>
+            <span style="font-size:0.84rem; color:var(--text-muted);">بيانات تمثيلية لتوضيح التحسن المعرفي عبر المجالات الأربعة</span>
           </div>
           <div style="display:flex; gap:16px; font-size:0.84rem; font-weight:700;">
             <span style="display:flex; align-items:center; gap:6px;"><span style="width:12px; height:12px; border-radius:4px; background:var(--bar-pre-bg); display:inline-block;"></span> الاختبار القبلي</span>
@@ -103,17 +104,19 @@
 
       <!-- Trainee Cohort Table -->
       <section class="card">
-        <h2 style="margin:0 0 14px; font-size:1.2rem; color:var(--teal-dark);">سجل متابعة عينة المتدربين</h2>
+        <h2 style="margin:0 0 14px; font-size:1.2rem; color:var(--teal-dark);">سجل متابعة عينة المتدربين التفصيلي</h2>
         <div class="styled-table-wrap">
           <table class="styled-table" id="research-table">
             <thead>
               <tr>
+                <th>الرمز</th>
                 <th>المتدرب/ة</th>
                 <th>الاختبار القبلي</th>
                 <th>اختبار الوحدة 2</th>
                 <th>الاختبار البعدي</th>
-                <th>نسبة التحسن</th>
-                <th>حالة الشهادة</th>
+                <th>مقدار التحسن</th>
+                <th>نسبة الإنجاز</th>
+                <th>الحالة</th>
               </tr>
             </thead>
             <tbody id="research-tbody"></tbody>
@@ -130,41 +133,175 @@
     Tamayuz.renderChrome('researcher');
 
     const s = Tamayuz.getState();
+
+    // Role indicator + quick role switch
+    const roleBadge = document.getElementById('research-role-badge');
+    const roleBtn = document.getElementById('toggle-role-btn');
+    if (s.role === 'researcher') {
+      roleBadge.textContent = 'وضع الباحث الرئيسي • صلاحية كاملة للبيانات';
+      roleBtn.textContent = 'تبديل لدور المتدرّبة';
+    } else {
+      roleBadge.textContent = 'معاينة لوحة الباحث (الحساب الحالي: متدرّبة)';
+      roleBtn.textContent = 'تفعيل دور الباحث';
+    }
+    roleBtn.addEventListener('click', () => {
+      const nextRole = s.role === 'researcher' ? 'trainee' : 'researcher';
+      Tamayuz.saveState({ role: nextRole });
+      Tamayuz.flash(nextRole === 'researcher' ? 'تم التبديل إلى دور الباحث' : 'تم التبديل إلى دور المتدرّبة');
+      window.location.reload();
+    });
+
+    const currentProgress = Tamayuz.getProgressPercent();
+    const currentStatus = s.finalExamPassed
+      ? 'أكمل'
+      : (typeof s.postScore === 'number' && s.postScore < 70 ? 'لم يجتز' : 'قيد المتابعة');
+
     const rows = [
       {
-        name: `${s.traineeName} (الحساب الحالي)`,
+        code: 'T-01',
+        name: `${s.traineeName} (الجلسة الحالية)`,
         pre: s.preScore !== null ? s.preScore : 60,
         u2: s.unit2QuizScore !== null ? s.unit2QuizScore : 85,
         post: s.postScore !== null ? s.postScore : (s.finalExamPassed ? 90 : null),
-        cert: s.finalExamPassed ? 'مُصدرة ✓' : 'قيد التدريب'
+        completion: currentProgress,
+        status: currentStatus,
+        isCurrent: true
       },
-      { name: 'أ. خالد الشهري', pre: 50, u2: 90, post: 92, cert: 'مُصدرة ✓' },
-      { name: 'أ. نورة الدوسري', pre: 55, u2: 85, post: 88, cert: 'مُصدرة ✓' },
-      { name: 'أ. عبد الله الغامدي', pre: 45, u2: 80, post: 84, cert: 'مُصدرة ✓' },
-      { name: 'أ. ريم القحطاني', pre: 60, u2: 75, post: null, cert: 'الوحدة الثالثة' }
+      { code: 'T-02', name: 'أ. خالد الشهري', pre: 50, u2: 90, post: 92, completion: 100, status: 'أكمل' },
+      { code: 'T-03', name: 'أ. نورة الدوسري', pre: 55, u2: 85, post: 88, completion: 100, status: 'أكمل' },
+      { code: 'T-04', name: 'أ. عبد الله الغامدي', pre: 45, u2: 80, post: 84, completion: 100, status: 'أكمل' },
+      { code: 'T-05', name: 'أ. منيرة الحربي', pre: 58, u2: 90, post: 94, completion: 100, status: 'أكمل' },
+      { code: 'T-06', name: 'أ. ريم القحطاني', pre: 60, u2: 75, post: null, completion: 72, status: 'قيد المتابعة' },
+      { code: 'T-07', name: 'أ. فيصل الزهراني', pre: 42, u2: 65, post: 64, completion: 85, status: 'لم يجتز' }
     ];
 
-    document.getElementById('research-tbody').innerHTML = rows.map(r => {
-      const diff = r.post !== null ? `+${r.post - r.pre}%` : '—';
+    const avg = (arr) => {
+      const nums = arr.filter((v) => typeof v === 'number');
+      return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : 0;
+    };
+    const fmt1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
+
+    const n = rows.length;
+    const meanPre = avg(rows.map((r) => r.pre));
+    const meanPost = avg(rows.map((r) => r.post));
+    const paired = rows.filter((r) => typeof r.pre === 'number' && typeof r.post === 'number');
+    const meanGain = avg(paired.map((r) => r.post - r.pre));
+    const passedCount = rows.filter((r) => typeof r.post === 'number' && r.post >= 70).length;
+    const passRate = Math.round((passedCount / n) * 100);
+    const meanCompletion = avg(rows.map((r) => r.completion));
+
+    // Render dynamically computed KPIs
+    document.getElementById('research-kpis').innerHTML = `
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div>
+          <span class="stat-label">المشاركون في العينة</span>
+          <div class="stat-value">${n} مشاركين</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📉</div>
+        <div>
+          <span class="stat-label">متوسط الاختبار القبلي</span>
+          <div class="stat-value">${fmt1(meanPre)}%</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber">📈</div>
+        <div>
+          <span class="stat-label">متوسط الاختبار البعدي</span>
+          <div class="stat-value" style="color:var(--success);">${fmt1(meanPost)}%</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber">✨</div>
+        <div>
+          <span class="stat-label">متوسط التحسن المعرفي</span>
+          <div class="stat-value" style="color:var(--success);" dir="ltr">+${fmt1(meanGain)}%</div>
+        </div>
+      </div>
+    `;
+
+    // Render Paired Horizontal Pre/Post Bar Chart
+    document.getElementById('pair-chart').innerHTML = paired.map((r) => {
+      const gain = r.post - r.pre;
       return `
-        <tr>
+        <div class="pair-row">
+          <span class="pair-row__label" title="${r.name}">${r.code} • ${r.name.split(' ').slice(0, 2).join(' ')}</span>
+          <div class="pair-bars">
+            <div class="pair-bar pair-bar--pre" title="القبلي: ${r.pre}%"><i style="width:${r.pre}%;"></i></div>
+            <div class="pair-bar pair-bar--post" title="البعدي: ${r.post}%"><i style="width:${r.post}%;"></i></div>
+          </div>
+          <span class="pair-row__val">${gain >= 0 ? '+' : ''}${gain}%</span>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('pair-chart-foot').innerHTML =
+      `ارتفع متوسط الدرجات من <strong>${fmt1(meanPre)}%</strong> في القياس القبلي إلى <strong>${fmt1(meanPost)}%</strong> في القياس البعدي بمتوسط تحسن <strong>+${fmt1(meanGain)}</strong> نقطة مئوية.`;
+
+    // Render SVG Completion-Status Donut Chart
+    const statuses = ['أكمل', 'قيد المتابعة', 'لم يجتز'];
+    const colors = { 'أكمل': '#208564', 'قيد المتابعة': '#EE9F42', 'لم يجتز': '#C94A4A' };
+    const R = 40;
+    const C = 2 * Math.PI * R;
+    let offset = 0;
+    let segs = '';
+    let legend = '';
+
+    statuses.forEach((st) => {
+      const count = rows.filter((r) => r.status === st).length;
+      const len = n ? (count / n) * C : 0;
+      segs += `<circle cx="50" cy="50" r="${R}" fill="none" stroke="${colors[st]}" stroke-width="12" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"></circle>`;
+      offset += len;
+      legend += `<div class="donut-legend__row"><i style="background:${colors[st]};"></i><span>${st}</span><b>${count} · ${Math.round((count / n) * 100)}%</b></div>`;
+    });
+
+    document.getElementById('status-donut').innerHTML = `
+      <div class="donut" data-no-tts>
+        <svg viewBox="0 0 100 100" role="img" aria-label="توزيع حالات إنجاز المشاركين">
+          <circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--ring-track)" stroke-width="12"></circle>
+          ${segs}
+        </svg>
+        <div class="donut__center"><strong>${n}</strong><span>مشارك</span></div>
+      </div>
+      <div class="donut-legend">${legend}</div>
+    `;
+    document.getElementById('donut-foot').innerHTML =
+      `متوسط الإنجاز الكلي <strong>${fmt1(meanCompletion)}%</strong> • نسبة اجتياز النهائي <strong>${passRate}%</strong> (${passedCount} من ${n}).`;
+
+    // Render Cohort Table
+    const badgeFor = (status) => {
+      if (status === 'أكمل') return 'badge-success';
+      if (status === 'لم يجتز') return 'badge-danger';
+      return 'badge-amber';
+    };
+
+    document.getElementById('research-tbody').innerHTML = rows.map((r) => {
+      const diff = r.post !== null ? `${r.post - r.pre >= 0 ? '+' : ''}${r.post - r.pre}%` : '—';
+      return `
+        <tr ${r.isCurrent ? 'style="background:var(--bg-soft-mint-2);"' : ''}>
+          <td><strong class="latin-mono" data-no-tts>${r.code}</strong></td>
           <td><strong>${r.name}</strong></td>
           <td>${r.pre}%</td>
           <td>${r.u2}%</td>
           <td>${r.post !== null ? `<strong>${r.post}%</strong>` : '<span style="color:var(--text-muted);">لم يُقدّم بعد</span>'}</td>
-          <td>${r.post !== null ? `<span class="badge badge-success">${diff}</span>` : '—'}</td>
-          <td><span class="badge ${r.cert.includes('✓') ? 'badge-success' : 'badge-amber'}">${r.cert}</span></td>
+          <td>${r.post !== null ? `<span class="badge badge-success" dir="ltr">${diff}</span>` : '—'}</td>
+          <td>
+            <div class="progress-track" style="height:7px; min-width:74px; margin-bottom:4px;"><div class="progress-fill" style="width:${r.completion}%;"></div></div>
+            <span style="font-size:0.74rem; color:var(--text-muted);">${r.completion}%</span>
+          </td>
+          <td><span class="badge ${badgeFor(r.status)}">${r.status}</span></td>
         </tr>
       `;
     }).join('');
 
-    // Real downloadable UTF-8 BOM CSV for Excel/SPSS demo
+    // Real downloadable UTF-8 BOM CSV for Excel/SPSS
     document.getElementById('export-csv-btn').addEventListener('click', () => {
-      const header = ['الاسم', 'الاختبار القبلي (%)', 'اختبار الوحدة 2 (%)', 'الاختبار البعدي (%)', 'مقدار التحسن (%)', 'الحالة'];
+      const header = ['الرمز', 'الاسم', 'الاختبار القبلي (%)', 'اختبار الوحدة 2 (%)', 'الاختبار البعدي (%)', 'مقدار التحسن (%)', 'نسبة الإنجاز (%)', 'الحالة'];
       const csvRows = [header.join(',')];
-      rows.forEach(r => {
+      rows.forEach((r) => {
         const diff = r.post !== null ? (r.post - r.pre) : '';
-        csvRows.push([`"${r.name}"`, r.pre, r.u2, r.post ?? '', diff, `"${r.cert}"`].join(','));
+        csvRows.push([r.code, `"${r.name}"`, r.pre, r.u2, r.post ?? '', diff, r.completion, `"${r.status}"`].join(','));
       });
       const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);

@@ -5,173 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
   <title>الاختبار القبلي | منصة تمايز</title>
-  <script>(function(){try{var t=localStorage.getItem('tamayuz_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <script src="js/boot.js"></script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <div id="app-header"></div>
 
-  <main class="main-content">
+  <main class="main-content" id="main-content">
     <div class="container quiz-shell">
-      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
-        <div>
-          <span class="badge badge-amber">المرحلة 0 — قياس الأثر البحثي</span>
-          <h1 style="margin:6px 0 0; font-size:1.65rem; color:var(--teal-dark);">الاختبار القبلي (قبل بدء البرنامج التدريبي)</h1>
-        </div>
-        <div class="badge badge-mint" style="font-size:0.95rem; padding:8px 16px;">
-          ⏱ الوقت المتبقي: <span id="timer-display" style="margin-right:4px;">14:59</span>
-        </div>
-      </div>
-
-      <div class="research-notice">
-        <strong>تنويه خاص بالدراسة البحثية:</strong> يهدف هذا الاختبار القبلي إلى قياس المعرفة المبدئية قبل التدريب ومقارنتها بالاختبار البعدي المماثل بعد إنهاء الوحدات. <strong>لن تؤثر نتيجتك هنا على قبولك أو نجاحك</strong>، وحفاظاً على دقة البحث لن تُعرض الإجابات الصحيحة في هذه المرحلة.
-      </div>
-
-      <div id="pretest-form-wrap">
-        <div style="margin-bottom:20px;">
-          <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">
-            <span>تقدم الإجابة على الأسئلة</span>
-            <span id="answered-count">0 من 5</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="pre-progress" style="width: 0%;"></div>
-          </div>
-        </div>
-
-        <form id="pretest-form"></form>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:22px; flex-wrap:wrap; gap:12px;">
-          <a href="dashboard.html" class="btn btn-outline">العودة لمسار الدورة</a>
-          <button type="button" id="submit-pretest" class="btn btn-primary btn-lg">تسليم الاختبار القبلي وفتح الوحدات</button>
-        </div>
-      </div>
-
-      <!-- Post-submit confirmation (no answers leaked per research integrity) -->
-      <section class="card" id="pretest-done-card" style="display:none; text-align:center; padding:42px 28px;">
-        <div style="width:74px; height:74px; border-radius:50%; background:var(--success-soft); color:var(--success); display:grid; place-items:center; margin:0 auto 16px;">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <h2 style="margin:0 0 8px; color:var(--teal-dark);">تم تسجيل إجابات الاختبار القبلي بنجاح!</h2>
-        <p style="color:var(--text-body); max-width:560px; margin:0 auto 24px;">
-          شكراً لمشاركتك. تم حفظ استجاباتك في سجل الدراسة البحثية بسرية تامة (تم إخفاء الإجابات النموذجية لحين إنهاء الاختبار البعدي). أصبحت الوحدات التدريبية الآن مفتوحة أمامك.
-        </p>
-        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-          <a href="unit.html" class="btn btn-primary btn-lg">الانتقال إلى الوحدة الثانية الآن</a>
-          <a href="dashboard.html" class="btn btn-outline btn-lg">عرض مسار الدورة</a>
-        </div>
-      </section>
+      <div id="pretest-engine-host"></div>
     </div>
   </main>
 
   <div id="app-footer"></div>
 
   <script src="js/app.js"></script>
+  <script src="js/quiz-engine.js"></script>
   <script>
     Tamayuz.renderChrome('pretest');
-
-    const PRE_QUESTIONS = [
-      {
-        q: '1. أي من العبارات التالية تصف صعوبات التعلم (Learning Disabilities) بشكل علمي دقيق؟',
-        options: [
-          'تنتج دائماً عن انخفاض مستوى الذكاء العام لدى الطالب.',
-          'اضطرابات ذات طبيعة عصبية تؤثر في معالجة المعلومات رغم متوسط أو ارتفاع الذكاء.',
-          'تحدث حصراً بسبب ضعف السمع أو البصر.',
-          'تختفي تلقائياً عند بلوغ المرحلة الثانوية.'
-        ],
-        answer: 1
-      },
-      {
-        q: '2. في نموذج الاستجابة للتدخل (RTI)، ما المقصود بالمستوى الثاني (Tier 2)؟',
-        options: [
-          'التعليم الأساسي العام لجميع طلاب الفصل.',
-          'التدخل الإضافي المركّز ضمن مجموعات صغيرة للطلاب المتعثرين.',
-          'التحويل الفوري لمدرسة تربية خاصة منفصلة.',
-          'الاستغناء عن التقييم المستمر.'
-        ],
-        answer: 1
-      },
-      {
-        q: '3. وفق الدليل التشخيصي DSM-5، ما الحد الأدنى لمدة استمرار أعراض اضطراب ADHD لتشخيصه؟',
-        options: ['شهر واحد على الأقل', 'ثلاثة أشهر على الأقل', 'ستة أشهر على الأقل في بيئتين أو أكثر', 'سنتان متتاليتان'],
-        answer: 2
-      },
-      {
-        q: '4. ماذا أثبتت الدراسات حول استخدام وسائل التواصل المعزز والبديل (AAC) مع الأطفال؟',
-        options: [
-          'تؤخر تطور الكلام وتجعل الطفل يعتمد عليها كلياً.',
-          'لا تعيق تطور الكلام، بل تدعمه وتحفزه.',
-          'تُستخدم فقط مع البالغين بعد سن 18 عاماً.',
-          'تقتصر على لغة الإشارة فقط.'
-        ],
-        answer: 1
-      },
-      {
-        q: '5. ما الهدف الأساسي من التقييم الوظيفي للسلوك (FBA) لدى الطلبة ذوي الاضطرابات السلوكية؟',
-        options: [
-          'تحديد السوابق والنتائج المعززة للسلوك لتصميم سلوك بديل مناسب.',
-          'تطبيق العقاب الفوري لمنع تكرار السلوك.',
-          'قياس معامل الذكاء اللفظي فقط.',
-          'فصل الطالب عن الأنشطة الصفية.'
-        ],
-        answer: 0
-      }
-    ];
-
-    const formEl = document.getElementById('pretest-form');
-    formEl.innerHTML = PRE_QUESTIONS.map((item, idx) => `
-      <div class="question-card">
-        <span class="badge badge-mint">سؤال ${idx + 1} من ${PRE_QUESTIONS.length}</span>
-        <h3>${item.q}</h3>
-        ${item.options.map((opt, oIdx) => `
-          <label class="option-label" data-q="${idx}">
-            <input type="radio" name="q${idx}" value="${oIdx}">
-            <span>${opt}</span>
-          </label>
-        `).join('')}
-      </div>
-    `).join('');
-
-    formEl.addEventListener('change', (e) => {
-      if (e.target.type === 'radio') {
-        const name = e.target.name;
-        formEl.querySelectorAll(`input[name="${name}"]`).forEach(inp => {
-          inp.closest('.option-label').classList.toggle('selected', inp.checked);
-        });
-        const answered = PRE_QUESTIONS.filter((_, i) => formEl.querySelector(`input[name="q${i}"]:checked`)).length;
-        document.getElementById('answered-count').textContent = `${answered} من ${PRE_QUESTIONS.length}`;
-        document.getElementById('pre-progress').style.width = `${(answered / PRE_QUESTIONS.length) * 100}%`;
-      }
-    });
-
-    document.getElementById('submit-pretest').addEventListener('click', () => {
-      let correct = 0;
-      let unanswered = 0;
-      PRE_QUESTIONS.forEach((item, idx) => {
-        const chosen = formEl.querySelector(`input[name="q${idx}"]:checked`);
-        if (!chosen) unanswered++;
-        else if (Number(chosen.value) === item.answer) correct++;
-      });
-
-      if (unanswered > 0) {
-        Tamayuz.toast(`يرجى الإجابة على جميع الأسئلة أولاً (متبقي ${unanswered})`);
-        return;
-      }
-
-      const pct = Math.round((correct / PRE_QUESTIONS.length) * 100);
-      Tamayuz.saveState({ preTestDone: true, preScore: pct });
-      document.getElementById('pretest-form-wrap').style.display = 'none';
-      document.getElementById('pretest-done-card').style.display = 'block';
-      Tamayuz.toast('تم حفظ الاختبار القبلي وفتح الوحدات التدريبية!');
-    });
-
-    // Subtle countdown timer for realism
-    let seconds = 14 * 60 + 59;
-    setInterval(() => {
-      if (seconds > 0) seconds--;
-      const m = String(Math.floor(seconds / 60)).padStart(2, '0');
-      const s = String(seconds % 60).padStart(2, '0');
-      document.getElementById('timer-display').textContent = `${m}:${s}`;
-    }, 1000);
+    TamayuzQuiz.mount('pretest-engine-host', 'pre');
   </script>
 </body>
 </html>

@@ -4,59 +4,135 @@
 
 const STORAGE_KEY = 'tamayuz_demo_state_v1';
 const THEME_KEY = 'tamayuz_theme';
+const SETTINGS_KEY = 'tamayuz_display_settings_v1';
+const FLASH_KEY = 'tamayuz_flash_toast_v1';
+const DRAFT_KEY = 'tamayuz_quiz_drafts_v1';
+
+const DEFAULT_SETTINGS = {
+  theme: 'system', // 'light' | 'dark' | 'system'
+  font: 'md',      // 'md' | 'lg' | 'xl'
+  contrast: false,
+  reduce: false
+};
 
 const DEFAULT_STATE = {
   traineeName: 'أ. سارة العتيبي',
   username: 'sara.otaibi',
+  role: 'trainee', // 'trainee' | 'researcher'
   loggedIn: true,
+  unlockedAll: false,
   preTestDone: false,
   preScore: null,
   unit1Done: true, // مكتملة مسبقاً لتسهيل معاينة الوحدة الثانية الحقيقية مباشرة
-  unit2LessonsDone: [], // ['ld', 'adhd']
+  unit2LessonsDone: [], // ['ld', 'adhd', ...]
   unit2QuizPassed: false,
   unit2QuizScore: null,
   unit3Done: false,
   finalExamPassed: false,
   postScore: null,
+  notes: {},
+  certCode: null,
   completionDate: '14 ديسمبر 2026'
 };
 
 window.Tamayuz = {
-  getTheme() {
+  _lastFocus: null,
+  _globalEventsBound: false,
+
+  getSettings() {
+    if (window.__TAMAYUZ_DISPLAY__) {
+      return { ...DEFAULT_SETTINGS, ...window.__TAMAYUZ_DISPLAY__ };
+    }
     try {
-      const saved = localStorage.getItem(THEME_KEY);
-      if (saved === 'dark' || saved === 'light') return saved;
+      const raw = localStorage.getItem(SETTINGS_KEY);
+      if (raw) return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+      const legacy = localStorage.getItem(THEME_KEY);
+      if (legacy === 'dark' || legacy === 'light') {
+        return { ...DEFAULT_SETTINGS, theme: legacy };
+      }
     } catch {}
+    return { ...DEFAULT_SETTINGS };
+  },
+
+  _resolveTheme(themePref) {
+    if (themePref === 'dark' || themePref === 'light') return themePref;
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  },
+
+  applySettings(settings = this.getSettings()) {
+    const resolved = this._resolveTheme(settings.theme);
+    const root = document.documentElement;
+    if (resolved === 'dark') root.setAttribute('data-theme', 'dark');
+    else root.removeAttribute('data-theme');
+    root.setAttribute('data-font', settings.font || 'md');
+    root.classList.toggle('hc', !!settings.contrast);
+    root.classList.toggle('reduce', !!settings.reduce);
+    window.__TAMAYUZ_DISPLAY__ = { ...settings };
+
+    this._syncThemeButtons(resolved);
+    document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.themeSet === settings.theme));
+    });
+    document.querySelectorAll('[data-font-set]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.fontSet === settings.font));
+    });
+    document.querySelectorAll('[data-a11y-toggle]').forEach((inp) => {
+      inp.checked = !!settings[inp.dataset.a11yToggle];
+    });
+    return resolved;
+  },
+
+  setSetting(key, value) {
+    const next = { ...this.getSettings(), [key]: value };
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
+      if (key === 'theme') {
+        if (value === 'dark' || value === 'light') localStorage.setItem(THEME_KEY, value);
+        else localStorage.removeItem(THEME_KEY);
+      }
+    } catch {}
+    this.applySettings(next);
+    return next;
+  },
+
+  resetSettings() {
+    try {
+      localStorage.removeItem(SETTINGS_KEY);
+      localStorage.removeItem(THEME_KEY);
+    } catch {}
+    this.applySettings({ ...DEFAULT_SETTINGS });
+    this.toast('تمت إعادة ضبط إعدادات العرض والوصول إلى الوضع الافتراضي');
+  },
+
+  getTheme() {
+    return this._resolveTheme(this.getSettings().theme);
   },
 
   setTheme(theme, persist = true) {
     const next = theme === 'dark' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
     if (persist) {
-      try {
-        localStorage.setItem(THEME_KEY, next);
-      } catch {}
+      this.setSetting('theme', next);
+    } else {
+      const s = this.getSettings();
+      this.applySettings({ ...s, theme: next });
     }
-    this._syncThemeButtons(next);
     return next;
   },
 
   toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme') || this.getTheme();
+    const current = this.getTheme();
     return this.setTheme(current === 'dark' ? 'light' : 'dark', true);
   },
 
   initTheme() {
-    this.setTheme(this.getTheme(), false);
+    this.applySettings(this.getSettings());
     if (window.matchMedia && !this._themeMediaBound) {
       this._themeMediaBound = true;
       const mq = window.matchMedia('(prefers-color-scheme: dark)');
-      const onChange = (e) => {
-        try {
-          if (localStorage.getItem(THEME_KEY)) return;
-        } catch {}
-        this.setTheme(e.matches ? 'dark' : 'light', false);
+      const onChange = () => {
+        if (this.getSettings().theme === 'system') {
+          this.applySettings();
+        }
       };
       if (mq.addEventListener) mq.addEventListener('change', onChange);
       else if (mq.addListener) mq.addListener(onChange);
@@ -84,6 +160,30 @@ window.Tamayuz = {
     `;
   },
 
+  _a11yBtnMarkup() {
+    return `
+      <button type="button" class="header-icon-btn" data-open-a11y aria-label="إعدادات العرض وإمكانية الوصول" aria-controls="a11y-panel" aria-expanded="false" title="إعدادات العرض وإمكانية الوصول">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="4.5" r="2"/>
+          <path d="M4 8.5h16"/>
+          <path d="M12 8.5v5.5"/>
+          <path d="M9 20l3-6 3 6"/>
+        </svg>
+      </button>
+    `;
+  },
+
+  _guideBtnMarkup() {
+    return `
+      <button type="button" class="header-icon-btn" data-open-guide aria-label="دليل العرض وأدوات المحاكاة" title="دليل العرض وأدوات المحاكاة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+        </svg>
+      </button>
+    `;
+  },
+
   _syncThemeButtons(theme) {
     const isDark = theme === 'dark';
     const text = isDark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي';
@@ -100,16 +200,21 @@ window.Tamayuz = {
       btn.dataset.themeBound = '1';
       btn.addEventListener('click', () => this.toggleTheme());
     });
-    this._syncThemeButtons(document.documentElement.getAttribute('data-theme') || this.getTheme());
+    this._syncThemeButtons(this.getTheme());
   },
 
   getState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return { ...DEFAULT_STATE };
-      return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+      if (!raw) return { ...DEFAULT_STATE, notes: {} };
+      const parsed = JSON.parse(raw);
+      return {
+        ...DEFAULT_STATE,
+        ...parsed,
+        notes: { ...(parsed && parsed.notes ? parsed.notes : {}) }
+      };
     } catch {
-      return { ...DEFAULT_STATE };
+      return { ...DEFAULT_STATE, notes: {} };
     }
   },
 
@@ -119,12 +224,121 @@ window.Tamayuz = {
     return next;
   },
 
+  makeCertCode(username = '') {
+    const seed = `${username || this.getState().username || 'TMZ'}|${Date.now()}|${Math.random()}`;
+    let h = 2166136261;
+    for (let i = 0; i < seed.length; i++) {
+      h ^= seed.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let out = '';
+    let x = h >>> 0;
+    for (let j = 0; j < 4; j++) {
+      out += alphabet[x % alphabet.length];
+      x = Math.floor(x / alphabet.length) + ((h >>> (j * 3)) & 7) * 31 + 7;
+    }
+    return `TMZ-${new Date().getFullYear()}-${out}`;
+  },
+
+  ensureCertCode() {
+    const s = this.getState();
+    if (!s.certCode) {
+      const code = this.makeCertCode(s.username);
+      this.saveState({ certCode: code });
+      return code;
+    }
+    return s.certCode;
+  },
+
+  gradeLabel(score) {
+    if (score >= 90) return 'ممتاز';
+    if (score >= 80) return 'جيد جداً';
+    if (score >= 70) return 'جيد';
+    return 'مقبول';
+  },
+
+  flash(message) {
+    try {
+      sessionStorage.setItem(FLASH_KEY, String(message || ''));
+    } catch {}
+  },
+
+  _consumeFlash() {
+    try {
+      const msg = sessionStorage.getItem(FLASH_KEY);
+      if (msg) {
+        sessionStorage.removeItem(FLASH_KEY);
+        setTimeout(() => this.toast(msg), 240);
+      }
+    } catch {}
+  },
+
+  burstConfetti() {
+    if (this.getSettings().reduce) return;
+    let box = document.getElementById('tz-confetti-layer');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'tz-confetti-layer';
+      box.className = 'confetti-layer';
+      box.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(box);
+    }
+    const colors = ['#1B4F55', '#EE9F42', '#208564', '#6AB2AB', '#D2653F', '#5A9AA6'];
+    let html = '';
+    for (let k = 0; k < 48; k++) {
+      const left = Math.round(Math.random() * 100);
+      const delay = (Math.random() * 0.65).toFixed(2);
+      const dur = (2.1 + Math.random() * 1.4).toFixed(2);
+      const x = Math.round((Math.random() - 0.5) * 280);
+      const r = Math.round(360 + Math.random() * 720);
+      html += `<i style="inset-inline-start:${left}%;--c:${colors[k % colors.length]};--delay:${delay}s;--dur:${dur}s;--x:${x}px;--r:${r}deg"></i>`;
+    }
+    box.innerHTML = html;
+    setTimeout(() => {
+      if (box) box.innerHTML = '';
+    }, 4200);
+  },
+
+  toggleUnlockAll() {
+    const s = this.getState();
+    const next = !s.unlockedAll;
+    this.saveState({ unlockedAll: next });
+    this.closeAllModals();
+    this.flash(next ? 'تم فتح جميع المراحل والمحتوى للعرض التجريبي' : 'تمت إعادة التدرج التلقائي بين المراحل');
+    window.location.reload();
+  },
+
+  simulateComplete() {
+    const s = this.getState();
+    const allTopics = ['ld', 'adhd', 'ebd', 'comm', 'dhh', 'vi', 'asd', 'smd', 'summary'];
+    const certCode = s.certCode || this.makeCertCode(s.username);
+    this.saveState({
+      preTestDone: true,
+      preScore: s.preScore !== null ? s.preScore : 55,
+      unit1Done: true,
+      unit2LessonsDone: allTopics,
+      unit2QuizPassed: true,
+      unit2QuizScore: s.unit2QuizScore !== null ? s.unit2QuizScore : 88,
+      unit3Done: true,
+      finalExamPassed: true,
+      postScore: s.postScore !== null ? s.postScore : 92,
+      unlockedAll: false,
+      certCode
+    });
+    this.closeAllModals();
+    this.flash('تمت محاكاة إكمال البرنامج: جميع الوحدات والاختبارات والشهادة جاهزة للاستعراض');
+    window.location.reload();
+  },
+
   resetDemo() {
     localStorage.removeItem(STORAGE_KEY);
-    this.toast('تمت إعادة ضبط الرحلة التدريبية من البداية');
+    try { sessionStorage.removeItem(DRAFT_KEY); } catch {}
+    this.closeAllModals();
+    this.flash('تمت إعادة ضبط الرحلة التدريبية من البداية');
     setTimeout(() => {
       window.location.href = 'index.html';
-    }, 500);
+    }, 220);
   },
 
   getProgressPercent() {
@@ -132,7 +346,8 @@ window.Tamayuz = {
     let score = 0;
     if (s.preTestDone) score += 15;
     if (s.unit1Done) score += 20;
-    if (s.unit2LessonsDone.length >= 1) score += 15;
+    const doneLessons = (s.unit2LessonsDone || []).length;
+    score += Math.min(15, Math.round((doneLessons / 9) * 15));
     if (s.unit2QuizPassed) score += 25;
     if (s.finalExamPassed) score += 25;
     return Math.min(100, score);
@@ -144,17 +359,292 @@ window.Tamayuz = {
       el = document.createElement('div');
       el.id = 'tamayuz-toast';
       el.className = 'toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
       document.body.appendChild(el);
     }
     el.textContent = message;
     el.classList.add('show');
     clearTimeout(this._toastTimer);
-    this._toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    this._toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
+  },
+
+  /* ---------- Overlays: Accessibility Panel & Modals ---------- */
+  openA11y() {
+    const panel = document.getElementById('a11y-panel');
+    if (!panel) return;
+    if (panel.classList.contains('is-open')) {
+      this.closeA11y();
+      return;
+    }
+    this.closeAllModals();
+    this._lastFocus = document.activeElement;
+    panel.classList.add('is-open');
+    panel.setAttribute('aria-hidden', 'false');
+    document.querySelectorAll('[data-open-a11y]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
+    const first = panel.querySelector('button, input');
+    if (first) setTimeout(() => { try { first.focus(); } catch {} }, 40);
+  },
+
+  closeA11y() {
+    const panel = document.getElementById('a11y-panel');
+    if (!panel || !panel.classList.contains('is-open')) return;
+    panel.classList.remove('is-open');
+    panel.setAttribute('aria-hidden', 'true');
+    document.querySelectorAll('[data-open-a11y]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    if (this._lastFocus && typeof this._lastFocus.focus === 'function') {
+      try { this._lastFocus.focus(); } catch {}
+    }
+  },
+
+  openModal(id) {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    this.closeA11y();
+    this._lastFocus = document.activeElement;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+    const first = modal.querySelector('[data-autofocus], button, a[href], input');
+    if (first) setTimeout(() => { try { first.focus(); } catch {} }, 40);
+  },
+
+  closeAllModals() {
+    const openOnes = document.querySelectorAll('.tz-modal.is-open');
+    if (!openOnes.length) return;
+    openOnes.forEach((m) => {
+      m.classList.remove('is-open');
+      m.setAttribute('aria-hidden', 'true');
+    });
+    document.body.classList.remove('no-scroll');
+    if (this._lastFocus && typeof this._lastFocus.focus === 'function') {
+      try { this._lastFocus.focus(); } catch {}
+    }
+  },
+
+  openInfoModal(title, bodyHtml) {
+    const modal = document.getElementById('info-modal');
+    if (!modal) return;
+    const t = modal.querySelector('.tz-modal-title');
+    const b = modal.querySelector('.tz-modal-body');
+    if (t) t.innerHTML = title;
+    if (b) b.innerHTML = bodyHtml;
+    this.openModal('info-modal');
+  },
+
+  openGuide() {
+    this.openModal('guide-modal');
+  },
+
+  _mountOverlays() {
+    if (document.getElementById('tz-overlays')) return;
+    const s = this.getState();
+    const host = document.createElement('div');
+    host.id = 'tz-overlays';
+    host.setAttribute('data-no-tts', 'true');
+    host.innerHTML = `
+      <aside class="a11y-panel" id="a11y-panel" aria-label="إعدادات العرض وإمكانية الوصول" aria-hidden="true">
+        <h3>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5h16"/><path d="M12 8.5v5.5"/><path d="M9 20l3-6 3 6"/></svg>
+          إعدادات العرض وإمكانية الوصول
+        </h3>
+        <p class="a11y-panel__desc">خصّص تجربة القراءة بما يناسبك، وتُحفظ تفضيلاتك محلياً على هذا الجهاز.</p>
+
+        <div class="a11y-row">
+          <div class="a11y-row__label">المظهر<small>فاتح أو داكن أو حسب نظامك</small></div>
+          <div class="a11y-seg" role="group" aria-label="اختيار المظهر">
+            <button type="button" data-theme-set="light">فاتح</button>
+            <button type="button" data-theme-set="dark">داكن</button>
+            <button type="button" data-theme-set="system">تلقائي</button>
+          </div>
+        </div>
+
+        <div class="a11y-row">
+          <div class="a11y-row__label">حجم الخط<small>تكبير النصوص لراحة القراءة</small></div>
+          <div class="a11y-seg" role="group" aria-label="اختيار حجم الخط">
+            <button type="button" data-font-set="md" aria-label="حجم خط عادي">أ</button>
+            <button type="button" data-font-set="lg" aria-label="حجم خط كبير">أ+</button>
+            <button type="button" data-font-set="xl" aria-label="حجم خط أكبر">أ++</button>
+          </div>
+        </div>
+
+        <div class="a11y-row">
+          <div class="a11y-row__label">تباين عالٍ<small>ألوان أوضح للنصوص والحدود</small></div>
+          <label class="a11y-switch">
+            <input type="checkbox" data-a11y-toggle="contrast" aria-label="تفعيل التباين العالي">
+            <span class="a11y-switch__track"></span>
+          </label>
+        </div>
+
+        <div class="a11y-row">
+          <div class="a11y-row__label">تقليل الحركة<small>إيقاف الانتقالات والحركات الزائدة</small></div>
+          <label class="a11y-switch">
+            <input type="checkbox" data-a11y-toggle="reduce" aria-label="تفعيل تقليل الحركة">
+            <span class="a11y-switch__track"></span>
+          </label>
+        </div>
+
+        <div class="a11y-panel__foot">
+          <button type="button" class="btn btn-outline btn-sm" data-a11y-reset>إعادة الضبط</button>
+          <button type="button" class="btn btn-primary btn-sm" data-close-a11y>تم</button>
+        </div>
+      </aside>
+
+      <div class="tz-modal" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title" aria-hidden="true">
+        <div class="tz-modal__dialog tz-modal__dialog--wide">
+          <div class="tz-modal__head">
+            <div>
+              <span class="badge badge-mint">دليل العرض التفاعلي</span>
+              <h2 id="guide-modal-title">كيف تستكشف منصة تمايز؟</h2>
+            </div>
+            <button type="button" class="tz-modal__close" data-close-modal aria-label="إغلاق الدليل">✕</button>
+          </div>
+          <ul class="guide-list">
+            <li><a class="guide-link" href="dashboard.html"><span class="guide-link__num">1</span><span><strong>مسار الدورة التدريبية</strong><small>التقدم الكلي، خطة الجلسة، مؤشرات الإتقان وخريطة الوحدات.</small></span></a></li>
+            <li><a class="guide-link" href="pre-test.html"><span class="guide-link__num">2</span><span><strong>الاختبار القبلي (البحثي)</strong><small>خط الأساس لقياس أثر البرنامج؛ محفوظ بسرية دون كشف الإجابات.</small></span></a></li>
+            <li><a class="guide-link" href="unit.html"><span class="guide-link__num">3</span><span><strong>الوحدة الثانية والدروس التفاعلية</strong><small>8 محاور علمية + فيديو + كتاب صوتي + رسوم + بطاقات مفاهيم + ملاحظات.</small></span></a></li>
+            <li><a class="guide-link" href="quiz.html?mode=unit2"><span class="guide-link__num">4</span><span><strong>اختبار الوحدة والاختبار النهائي البعدي</strong><small>وضع تركيز، مؤقت، تحليل حسب المحاور، ومراجعة تفصيلية للإجابات.</small></span></a></li>
+            <li><a class="guide-link" href="certificate.html"><span class="guide-link__num">5</span><span><strong>شهادة إتمام البرنامج</strong><small>تُصدر برمز تحقق فريد وتقدير رسمي قابلة للطباعة والحفظ كـ PDF.</small></span></a></li>
+            <li><a class="guide-link" href="researcher.html"><span class="guide-link__num">6</span><span><strong>لوحة الباحث وقياس الأثر</strong><small>مقارنة قبلية/بعدية، مخطط توزيع الحالات، وتصدير CSV لـ Excel/SPSS.</small></span></a></li>
+          </ul>
+          <div class="sim-tools-box">
+            <strong>أدوات العرض والمحاكاة السريعة</strong>
+            <p>استخدم الأزرار التالية لاستعراض الشهادة ولوحة الباحث أو فتح كل المراحل فوراً دون المرور بكل درس.</p>
+            <div class="sim-tools-actions">
+              <button type="button" class="btn btn-outline btn-sm" data-sim-unlock>${s.unlockedAll ? '🔒 إعادة التدرج الطبيعي' : '🔓 فتح كل المحتوى'}</button>
+              <button type="button" class="btn btn-amber btn-sm" data-sim-complete>✨ محاكاة إكمال الدورة</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-sim-reset>↺ إعادة ضبط التقدم</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tz-modal" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" aria-hidden="true">
+        <div class="tz-modal__dialog">
+          <div class="tz-modal__head">
+            <h2 id="info-modal-title" class="tz-modal-title" style="margin:0;"></h2>
+            <button type="button" class="tz-modal__close" data-close-modal aria-label="إغلاق">✕</button>
+          </div>
+          <div class="tz-modal-body"></div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(host);
+  },
+
+  _bindGlobalInteractions() {
+    if (this._globalEventsBound) return;
+    this._globalEventsBound = true;
+
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+
+      if (t.closest('[data-open-a11y]')) {
+        e.preventDefault();
+        this.openA11y();
+        return;
+      }
+      if (t.closest('[data-close-a11y]')) {
+        this.closeA11y();
+        return;
+      }
+      if (t.closest('[data-a11y-reset]')) {
+        this.resetSettings();
+        return;
+      }
+      const themeBtn = t.closest('[data-theme-set]');
+      if (themeBtn) {
+        this.setSetting('theme', themeBtn.dataset.themeSet);
+        return;
+      }
+      const fontBtn = t.closest('[data-font-set]');
+      if (fontBtn) {
+        this.setSetting('font', fontBtn.dataset.fontSet);
+        return;
+      }
+      if (t.closest('[data-open-guide]')) {
+        e.preventDefault();
+        this.openGuide();
+        return;
+      }
+      if (t.closest('[data-close-modal]')) {
+        this.closeAllModals();
+        return;
+      }
+      if (t.closest('[data-sim-unlock]')) {
+        this.toggleUnlockAll();
+        return;
+      }
+      if (t.closest('[data-sim-complete]')) {
+        this.simulateComplete();
+        return;
+      }
+      if (t.closest('[data-sim-reset]')) {
+        this.resetDemo();
+        return;
+      }
+      if (t.classList && t.classList.contains('tz-modal')) {
+        this.closeAllModals();
+        return;
+      }
+      const panel = document.getElementById('a11y-panel');
+      if (panel && panel.classList.contains('is-open') && !t.closest('#a11y-panel') && !t.closest('[data-open-a11y]')) {
+        this.closeA11y();
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const t = e.target;
+      if (t && t.matches && t.matches('[data-a11y-toggle]')) {
+        this.setSetting(t.dataset.a11yToggle, t.checked);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (document.querySelector('.tz-modal.is-open')) {
+          this.closeAllModals();
+          return;
+        }
+        const panel = document.getElementById('a11y-panel');
+        if (panel && panel.classList.contains('is-open')) {
+          this.closeA11y();
+        }
+        return;
+      }
+      if (e.key === 'Tab') {
+        const modal = document.querySelector('.tz-modal.is-open');
+        if (!modal) return;
+        const focusables = Array.from(
+          modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter((el) => el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
   },
 
   renderChrome(activePage) {
     this.initTheme();
     const state = this.getState();
+
+    // Ensure skip-to-content link & main target id
+    const mainEl = document.querySelector('main');
+    if (mainEl && !mainEl.id) mainEl.id = 'main-content';
+    if (!document.querySelector('.skip-link')) {
+      document.body.insertAdjacentHTML('afterbegin', '<a class="skip-link" href="#main-content">تخطَّ إلى المحتوى الرئيسي</a>');
+    }
+
+    const initial = (state.traineeName || 'س').replace(/^(أ\.|د\.)\s*/, '').charAt(0) || 'س';
     const headerHost = document.getElementById('app-header');
     if (headerHost) {
       headerHost.innerHTML = `
@@ -170,9 +660,11 @@ window.Tamayuz = {
               <a href="researcher.html" class="nav-link ${activePage === 'researcher' ? 'active' : ''}">لوحة الباحث</a>
             </nav>
             <div class="header-actions">
+              ${this._guideBtnMarkup()}
+              ${this._a11yBtnMarkup()}
               ${this._themeToggleMarkup()}
               <div class="user-pill">
-                <div class="user-avatar">س</div>
+                <div class="user-avatar">${initial}</div>
                 <span>${state.traineeName}</span>
               </div>
               <a href="index.html" class="btn btn-outline btn-sm">خروج</a>
@@ -180,8 +672,11 @@ window.Tamayuz = {
           </div>
         </header>
       `;
-    } else if (!document.querySelector('.login-theme-toggle')) {
-      document.body.insertAdjacentHTML('afterbegin', this._themeToggleMarkup('login-theme-toggle'));
+    } else if (!document.querySelector('.login-floating-tools')) {
+      document.body.insertAdjacentHTML(
+        'afterbegin',
+        `<div class="login-floating-tools" data-no-tts>${this._guideBtnMarkup()}${this._a11yBtnMarkup()}${this._themeToggleMarkup('login-theme-toggle')}</div>`
+      );
     }
 
     const footerHost = document.getElementById('app-footer');
@@ -190,37 +685,48 @@ window.Tamayuz = {
         <footer class="site-footer">
           <div class="container footer-inner">
             <div>© 2026 منصة <strong>تمايز</strong> — برنامج تدريبي في التربية الخاصة (نموذج استعراض الرحلة التعليمية)</div>
-            <div>مشروع المنحة البحثية • تصميم تعليمي وتفاعلي مخصص</div>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <a href="#guide" data-open-guide style="text-decoration:underline;">دليل العرض</a>
+              <a href="#a11y" data-open-a11y style="text-decoration:underline;">إعدادات العرض</a>
+              <a href="researcher.html" style="text-decoration:underline;">لوحة الباحث</a>
+            </div>
           </div>
         </footer>
       `;
     }
 
     // Floating Presentation Dock for effortless customer walkthrough
-    const dock = document.createElement('nav');
-    dock.className = 'demo-dock';
-    dock.setAttribute('aria-label', 'شريط استعراض خطوات الرحلة');
-    const items = [
-      { id: 'login', href: 'index.html', label: '1. الدخول' },
-      { id: 'dashboard', href: 'dashboard.html', label: '2. مسار الدورة' },
-      { id: 'pretest', href: 'pre-test.html', label: '3. الاختبار القبلي' },
-      { id: 'unit', href: 'unit.html', label: '4. الوحدة الثانية' },
-      { id: 'lesson', href: 'lesson.html', label: '5. المحور التفاعلي' },
-      { id: 'quiz', href: 'quiz.html?mode=unit2', label: '6. اختبار الوحدة' },
-      { id: 'final', href: 'quiz.html?mode=final', label: '7. النهائي (البعدي)' },
-      { id: 'certificate', href: 'certificate.html', label: '8. الشهادة' },
-      { id: 'researcher', href: 'researcher.html', label: 'لوحة الباحث' }
-    ];
-    dock.innerHTML = `
-      <span class="demo-dock-label">مسار العرض:</span>
-      ${items.map(i => `<a href="${i.href}" class="dock-link ${activePage === i.id ? 'active' : ''}">${i.label}</a>`).join('')}
-      <button type="button" class="dock-link dock-reset" id="dock-reset-btn">إعادة ضبط</button>
-    `;
-    document.body.appendChild(dock);
+    if (!document.querySelector('.demo-dock')) {
+      const dock = document.createElement('nav');
+      dock.className = 'demo-dock';
+      dock.setAttribute('aria-label', 'شريط استعراض خطوات الرحلة');
+      const items = [
+        { id: 'login', href: 'index.html', label: '1. الدخول' },
+        { id: 'dashboard', href: 'dashboard.html', label: '2. مسار الدورة' },
+        { id: 'pretest', href: 'pre-test.html', label: '3. الاختبار القبلي' },
+        { id: 'unit', href: 'unit.html', label: '4. الوحدة الثانية' },
+        { id: 'lesson', href: 'lesson.html', label: '5. المحور التفاعلي' },
+        { id: 'quiz', href: 'quiz.html?mode=unit2', label: '6. اختبار الوحدة' },
+        { id: 'final', href: 'quiz.html?mode=final', label: '7. النهائي (البعدي)' },
+        { id: 'certificate', href: 'certificate.html', label: '8. الشهادة' },
+        { id: 'researcher', href: 'researcher.html', label: 'لوحة الباحث' }
+      ];
+      dock.innerHTML = `
+        <span class="demo-dock-label">مسار العرض:</span>
+        ${items.map(i => `<a href="${i.href}" class="dock-link ${activePage === i.id ? 'active' : ''}">${i.label}</a>`).join('')}
+        <button type="button" class="dock-link" data-open-guide>دليل ومحاكاة</button>
+        <button type="button" class="dock-link dock-reset" id="dock-reset-btn">إعادة ضبط</button>
+      `;
+      document.body.appendChild(dock);
+      document.getElementById('dock-reset-btn').addEventListener('click', () => this.resetDemo());
+    }
 
-    document.getElementById('dock-reset-btn').addEventListener('click', () => this.resetDemo());
+    this._mountOverlays();
+    this._bindGlobalInteractions();
     this._bindThemeButtons();
+    this.applySettings();
     this.initEnglishSpeech();
+    this._consumeFlash();
   },
 
   /* ==========================================================
@@ -319,6 +825,9 @@ window.Tamayuz = {
     if (!cleanText) return;
 
     const isSameActive = triggerEl && this._ttsActiveBtn === triggerEl;
+    if (window.TamayuzAudiobook && typeof window.TamayuzAudiobook.pauseActive === 'function') {
+      window.TamayuzAudiobook.pauseActive();
+    }
     this.stopEnglishSpeech();
     if (isSameActive) return;
 
@@ -401,7 +910,14 @@ window.Tamayuz = {
         '.btn',
         '.video-player-header',
         '.video-caption-bar',
+        '.audiobook-card',
         '.cert-meta',
+        '.cert-meta-grid',
+        '.cert-verify-code',
+        '.a11y-panel',
+        '.tz-modal',
+        '.quiz-timer-pill',
+        '.latin-mono',
         '[data-no-tts]'
       ].join(', ');
       const SKIP_TERMS = new Set(['PDF', 'HD', 'CSV', 'EXCEL', 'SPSS', 'MP4', 'URL', 'ID']);

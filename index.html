@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>تسجيل الدخول | منصة تمايز التعليمية</title>
-  <script>(function(){try{var t=localStorage.getItem('tamayuz_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <script src="js/boot.js"></script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="login-page">
-  <main class="container login-shell">
+  <main class="container login-shell" id="main-content">
     <section class="login-brand-panel">
       <img src="assets/logo.png" alt="شعار منصة تمايز" class="hero-logo">
       <span class="badge badge-amber">البرنامج التدريبي البحثي في التربية الخاصة</span>
@@ -61,19 +61,24 @@
       </div>
     </section>
 
-    <section class="login-card" aria-label="نموذج تسجيل الدخول">
+    <section class="login-card" id="login-card" aria-label="نموذج تسجيل الدخول" data-no-tts>
       <h2>تسجيل الدخول للمنصة</h2>
       <p class="subtitle">أدخل اسم المستخدم وكلمة المرور المخصصة لك لبدء أو استكمال تدريبك</p>
 
-      <form id="login-form">
+      <form id="login-form" novalidate>
         <div class="form-group">
           <label class="form-label" for="username">اسم المستخدم</label>
-          <input class="form-input" id="username" type="text" value="sara.otaibi" required>
+          <input class="form-input" id="username" type="text" value="sara.otaibi" dir="ltr" autocomplete="username" required>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="password">كلمة المرور</label>
-          <input class="form-input" id="password" type="password" value="Tamayuz@2026" required>
+          <div class="pass-wrap">
+            <input class="form-input" id="password" type="password" value="Tamayuz@2026" dir="ltr" autocomplete="current-password" required>
+            <button type="button" class="pass-toggle" id="pass-toggle-btn" aria-label="إظهار كلمة المرور" title="إظهار / إخفاء كلمة المرور">
+              <svg id="pass-eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
         </div>
 
         <div class="form-group">
@@ -81,11 +86,26 @@
           <input class="form-input" id="trainee-display" type="text" value="أ. سارة العتيبي" required>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 6px;">
-          الدخول إلى مسار الدورة
+        <div class="login-aux-row">
+          <label style="display:inline-flex; align-items:center; gap:6px; color:var(--text-muted); cursor:pointer;">
+            <input type="checkbox" id="remember-me" checked style="accent-color:var(--teal-main);"> تذكّرني على هذا الجهاز
+          </label>
+          <button type="button" class="login-forgot-btn" id="forgot-pass-btn">نسيت كلمة المرور؟</button>
+        </div>
+
+        <p class="login-error-msg" id="login-error" role="alert"></p>
+
+        <button type="submit" class="btn btn-primary btn-lg" id="login-submit-btn" style="width: 100%; margin-top: 4px;">
+          الدخول إلى المنصة
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
         </button>
       </form>
+
+      <div class="demo-role-divider">أو تعبئة سريعة بأحد الحسابين التجريبيين</div>
+      <div class="demo-role-grid">
+        <button type="button" class="btn btn-outline btn-sm" data-fill-role="trainee">👤 حساب المتدرّبة</button>
+        <button type="button" class="btn btn-outline btn-sm" data-fill-role="researcher">📊 حساب الباحث</button>
+      </div>
     </section>
   </main>
 
@@ -93,14 +113,84 @@
   <script>
     Tamayuz.renderChrome('login');
     const state = Tamayuz.getState();
-    document.getElementById('trainee-display').value = state.traineeName;
+    let selectedRole = state.role || 'trainee';
 
+    const userEl = document.getElementById('username');
+    const passEl = document.getElementById('password');
+    const nameEl = document.getElementById('trainee-display');
+    const errEl = document.getElementById('login-error');
+    const cardEl = document.getElementById('login-card');
+
+    if (state.traineeName) nameEl.value = state.traineeName;
+    if (state.username) userEl.value = state.username;
+
+    // Password show/hide toggle
+    document.getElementById('pass-toggle-btn').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      const show = passEl.type === 'password';
+      passEl.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-label', show ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور');
+      btn.innerHTML = show
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    });
+
+    // Forgot password info modal
+    document.getElementById('forgot-pass-btn').addEventListener('click', () => {
+      Tamayuz.openInfoModal(
+        'استعادة كلمة المرور',
+        `<p style="margin:0 0 12px; font-size:0.92rem; color:var(--text-body);">في هذا النموذج التفاعلي تُدار الحسابات تجريبياً، يمكنك استخدام أحد الحسابين الجاهزين:</p>
+         <div class="quiz-rules" style="margin-bottom:14px;">
+           <div class="quiz-rule"><span class="quiz-rule-dot">👤</span><span><strong>حساب المتدرّبة:</strong> <code class="latin-mono">sara.otaibi</code> / <code class="latin-mono">Tamayuz@2026</code></span></div>
+           <div class="quiz-rule"><span class="quiz-rule-dot">📊</span><span><strong>حساب الباحث:</strong> <code class="latin-mono">researcher</code> / <code class="latin-mono">Tamayuz@2026</code></span></div>
+         </div>
+         <p style="margin:0 0 14px; font-size:0.82rem; color:var(--text-muted);">في النسخة التشغيلية يتولى فريق المشروع إصدار وإعادة تعيين كلمات المرور للمشاركين.</p>
+         <button type="button" class="btn btn-primary btn-sm" data-close-modal>حسناً</button>`
+      );
+    });
+
+    // One-click role quick-fill buttons
+    document.querySelectorAll('[data-fill-role]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const role = btn.dataset.fillRole;
+        selectedRole = role;
+        if (role === 'researcher') {
+          userEl.value = 'researcher';
+          passEl.value = 'Tamayuz@2026';
+          nameEl.value = 'د. مالك الحربي';
+          Tamayuz.toast('تم تعبئة بيانات حساب الباحث التجريبي');
+        } else {
+          userEl.value = 'sara.otaibi';
+          passEl.value = 'Tamayuz@2026';
+          nameEl.value = 'أ. سارة العتيبي';
+          Tamayuz.toast('تم تعبئة بيانات حساب المتدرّبة التجريبي');
+        }
+        errEl.style.display = 'none';
+        document.getElementById('login-submit-btn').focus();
+      });
+    });
+
+    // Form validation + shake animation + login
     document.getElementById('login-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('trainee-display').value.trim() || 'أ. سارة العتيبي';
-      const user = document.getElementById('username').value.trim() || 'sara.otaibi';
-      Tamayuz.saveState({ traineeName: name, username: user, loggedIn: true });
-      window.location.href = 'dashboard.html';
+      const user = userEl.value.trim();
+      const pass = passEl.value.trim();
+      const name = nameEl.value.trim();
+
+      if (!user || !pass || !name) {
+        errEl.textContent = 'يرجى تعبئة اسم المستخدم وكلمة المرور والاسم الظاهر للمتابعة.';
+        errEl.style.display = 'block';
+        cardEl.classList.remove('is-shaking');
+        void cardEl.offsetWidth;
+        cardEl.classList.add('is-shaking');
+        return;
+      }
+
+      errEl.style.display = 'none';
+      const role = user.toLowerCase() === 'researcher' ? 'researcher' : selectedRole;
+      Tamayuz.saveState({ traineeName: name, username: user, role, loggedIn: true });
+      Tamayuz.flash(`مرحباً بك ${name} — تم تسجيل الدخول بنجاح`);
+      window.location.href = role === 'researcher' ? 'researcher.html' : 'dashboard.html';
     });
   </script>
 </body>
