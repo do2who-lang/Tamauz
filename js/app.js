@@ -540,6 +540,17 @@ window.Tamayuz = {
       const t = e.target;
       if (!t || !t.closest) return;
 
+      if (t.closest('[data-toggle-nav]')) {
+        e.preventDefault();
+        const open = document.body.classList.toggle('nav-open');
+        document.querySelectorAll('[data-toggle-nav]').forEach((b) => b.setAttribute('aria-expanded', String(open)));
+        return;
+      }
+      if (t.closest('[data-close-nav]')) {
+        document.body.classList.remove('nav-open');
+        document.querySelectorAll('[data-toggle-nav]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+        return;
+      }
       if (t.closest('[data-open-a11y]')) {
         e.preventDefault();
         this.openA11y();
@@ -603,6 +614,11 @@ window.Tamayuz = {
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (document.body.classList.contains('nav-open')) {
+          document.body.classList.remove('nav-open');
+          document.querySelectorAll('[data-toggle-nav]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+          return;
+        }
         if (document.querySelector('.tz-modal.is-open')) {
           this.closeAllModals();
           return;
@@ -633,7 +649,55 @@ window.Tamayuz = {
     });
   },
 
-  renderChrome(activePage) {
+  _getNextStepInfo(state) {
+    const lessonsDone = (state.unit2LessonsDone || []).length;
+    if (!state.preTestDone) {
+      return { href: 'pre-test.html', cta: 'ابدأ الاختبار القبلي' };
+    }
+    if (lessonsDone < 9) {
+      return { href: 'unit.html', cta: lessonsDone ? 'متابعة الوحدة الثانية' : 'ابدأ الوحدة الثانية' };
+    }
+    if (!state.unit2QuizPassed) {
+      return { href: 'quiz.html?mode=unit2', cta: 'ابدأ اختبار الوحدة' };
+    }
+    if (!state.finalExamPassed) {
+      return { href: 'quiz.html?mode=final', cta: 'ابدأ الاختبار النهائي' };
+    }
+    return { href: 'certificate.html', cta: 'استعراض الشهادة' };
+  },
+
+  _defaultCrumbs(activePage) {
+    const map = {
+      dashboard: [{ label: 'الرئيسية' }],
+      unit: [{ label: 'الرئيسية', href: 'dashboard.html' }, { label: 'الوحدة الثانية' }],
+      lesson: [{ label: 'الرئيسية', href: 'dashboard.html' }, { label: 'الوحدة الثانية', href: 'unit.html' }, { label: 'المحور التفاعلي' }],
+      pretest: [{ label: 'الرئيسية', href: 'dashboard.html' }, { label: 'الاختبار القبلي' }],
+      quiz: [{ label: 'الرئيسية', href: 'dashboard.html' }, { label: 'الوحدة الثانية', href: 'unit.html' }, { label: 'اختبار الوحدة' }],
+      final: [{ label: 'الرئيسية', href: 'dashboard.html' }, { label: 'الاختبار النهائي' }],
+      certificate: [{ label: 'الرئيسية', href: 'dashboard.html' }, { label: 'الشهادة' }],
+      researcher: [{ label: 'الرئيسية', href: 'dashboard.html' }, { label: 'لوحة الباحث' }]
+    };
+    return map[activePage] || [{ label: 'الرئيسية', href: 'dashboard.html' }];
+  },
+
+  _renderCrumbsHTML(crumbs) {
+    return crumbs.map((cr, i) => {
+      const sep = i > 0 ? '<span class="crumbs__sep" aria-hidden="true">‹</span>' : '';
+      if (i === crumbs.length - 1 || !cr.href) {
+        return `${sep}<span class="crumbs__current" aria-current="page">${cr.label}</span>`;
+      }
+      return `${sep}<a href="${cr.href}">${cr.label}</a>`;
+    }).join('');
+  },
+
+  setBreadcrumbs(crumbs) {
+    const nav = document.getElementById('app-crumbs');
+    if (nav && Array.isArray(crumbs) && crumbs.length) {
+      nav.innerHTML = this._renderCrumbsHTML(crumbs);
+    }
+  },
+
+  renderChrome(activePage, opts = {}) {
     this.initTheme();
     const state = this.getState();
 
@@ -645,54 +709,228 @@ window.Tamayuz = {
     }
 
     const initial = (state.traineeName || 'س').replace(/^(أ\.|د\.)\s*/, '').charAt(0) || 'س';
+    const roleText = state.role === 'researcher' ? 'باحث — فريق المشروع' : 'متدرّبة — الدفعة التجريبية';
+    const pct = this.getProgressPercent();
+    const lessonsDone = (state.unit2LessonsDone || []).length;
+    const totalSteps = 12; // pre + 9 topics + unit2 quiz + final
+    const doneSteps = (state.preTestDone ? 1 : 0) + Math.min(9, lessonsDone) + (state.unit2QuizPassed ? 1 : 0) + (state.finalExamPassed ? 1 : 0);
+    const nextInfo = this._getNextStepInfo(state);
+
     const headerHost = document.getElementById('app-header');
-    if (headerHost) {
-      headerHost.innerHTML = `
-        <header class="site-header">
-          <div class="container header-inner">
-            <a href="dashboard.html" class="brand-link" aria-label="منصة تمايز">
-              <img src="assets/logo.png" alt="شعار منصة تمايز" class="brand-logo">
-            </a>
-            <nav class="nav-links" aria-label="التنقل الرئيسي">
-              <a href="dashboard.html" class="nav-link ${activePage === 'dashboard' ? 'active' : ''}">مسار الدورة</a>
-              <a href="unit.html" class="nav-link ${activePage === 'unit' || activePage === 'lesson' ? 'active' : ''}">الوحدة الثانية</a>
-              <a href="certificate.html" class="nav-link ${activePage === 'certificate' ? 'active' : ''}">الشهادة</a>
-              <a href="researcher.html" class="nav-link ${activePage === 'researcher' ? 'active' : ''}">لوحة الباحث</a>
-            </nav>
-            <div class="header-actions">
-              ${this._guideBtnMarkup()}
-              ${this._a11yBtnMarkup()}
-              ${this._themeToggleMarkup()}
-              <div class="user-pill">
-                <div class="user-avatar">${initial}</div>
-                <span>${state.traineeName}</span>
-              </div>
-              <a href="index.html" class="btn btn-outline btn-sm">خروج</a>
+    const footerHost = document.getElementById('app-footer');
+
+    if (headerHost && mainEl) {
+      const navItems = [
+        {
+          id: 'dashboard',
+          href: 'dashboard.html',
+          label: 'الرئيسية',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>',
+          badge: ''
+        },
+        {
+          id: 'unit',
+          href: 'unit.html',
+          label: 'مسار الوحدات',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>',
+          badge: `<span class="sidebar-nav__badge sidebar-nav__badge--soft">${lessonsDone} / 9</span>`
+        },
+        {
+          id: 'pretest',
+          href: 'pre-test.html',
+          label: 'الاختبار القبلي',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>',
+          badge: state.preTestDone ? '<span class="sidebar-nav__badge sidebar-nav__badge--done">تم</span>' : ''
+        },
+        {
+          id: 'final',
+          href: 'quiz.html?mode=final',
+          label: 'الاختبار النهائي',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+          badge: state.finalExamPassed ? '<span class="sidebar-nav__badge sidebar-nav__badge--done">مجتاز</span>' : ''
+        },
+        {
+          id: 'certificate',
+          href: 'certificate.html',
+          label: 'الشهادة',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="5.5"/><path d="M8.5 13.5L7 22l5-2.5L17 22l-1.5-8.5"/></svg>',
+          badge: state.finalExamPassed
+            ? '<span class="sidebar-nav__badge sidebar-nav__badge--done">جاهزة</span>'
+            : '<span class="sidebar-nav__badge sidebar-nav__badge--soft">مقفلة</span>'
+        },
+        {
+          id: 'researcher',
+          href: 'researcher.html',
+          label: 'لوحة الباحث',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+          badge: '<span class="sidebar-nav__badge sidebar-nav__badge--soft">تجريبي</span>'
+        }
+      ];
+
+      const isNavActive = (id) => {
+        if (id === 'unit' && (activePage === 'unit' || activePage === 'lesson' || activePage === 'quiz')) return true;
+        return activePage === id;
+      };
+
+      const linksHTML = navItems.map((n) => {
+        const active = isNavActive(n.id);
+        return `
+          <a href="${n.href}" class="sidebar-nav__link ${active ? 'is-active' : ''}" ${active ? 'aria-current="page"' : ''}>
+            ${n.icon}
+            <span>${n.label}</span>
+            ${n.badge}
+          </a>
+        `;
+      }).join('');
+
+      const crumbs = opts.crumbs || this._defaultCrumbs(activePage);
+
+      // Build mockup3-style shell (.sidebar-overlay + .app > .sidebar + .app-main)
+      let appShell = document.querySelector('.app');
+      if (!appShell) {
+        const overlay = document.createElement('div');
+        overlay.className = 'sidebar-overlay';
+        overlay.setAttribute('data-close-nav', 'true');
+
+        appShell = document.createElement('div');
+        appShell.className = 'app';
+
+        const sidebar = document.createElement('aside');
+        sidebar.className = 'sidebar';
+        sidebar.id = 'app-sidebar';
+        sidebar.setAttribute('aria-label', 'القائمة الجانبية');
+        sidebar.setAttribute('data-no-tts', 'true');
+        sidebar.innerHTML = `
+          <a href="dashboard.html" class="sidebar__brand" aria-label="منصة تمايز">
+            <img src="assets/logo.png" alt="شعار منصة تمايز" class="sidebar__brand-logo">
+          </a>
+          <div class="sidebar__course">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10l-10-5L2 10l10 5 10-5z"/>
+              <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/>
+            </svg>
+            <div>
+              <span>برنامج التربية الخاصة</span>
+              <small>المرحلة الأولى · الوحدتان 1 و 2</small>
             </div>
           </div>
-        </header>
-      `;
+          <nav class="sidebar-nav" aria-label="التنقل الرئيسي">${linksHTML}</nav>
+          <div class="sidebar__spacer"></div>
+          <div class="sidebar__progress">
+            <div class="sidebar__progress-top">
+              <span>تقدّمك في البرنامج</span>
+              <strong>${pct}%</strong>
+            </div>
+            <div class="sidebar__progress-track">
+              <div class="sidebar__progress-fill" style="width:${pct}%;"></div>
+            </div>
+            <small>${doneSteps === 0 ? 'لم تبدأ بعد — خطوتك الأولى هي الاختبار القبلي.' : `أنجزت ${doneSteps} من ${totalSteps} خطوات في رحلتك.`}</small>
+            <a href="${nextInfo.href}" class="sidebar__progress-cta">${nextInfo.cta} ←</a>
+          </div>
+          <div class="sidebar__tools">
+            <button type="button" class="sidebar__tool" data-open-a11y aria-label="إعدادات العرض">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="4.5" r="2"/>
+                <path d="M4 8.5h16"/>
+                <path d="M12 8.5v5.5"/>
+                <path d="M9 20l3-6 3 6"/>
+              </svg>
+              <span>إعدادات العرض</span>
+            </button>
+            <button type="button" class="sidebar__tool sidebar__tool--icon" data-theme-toggle aria-label="تبديل المظهر" title="تبديل المظهر">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+              </svg>
+            </button>
+          </div>
+          <div class="sidebar__user">
+            <div class="sidebar__avatar">${initial}</div>
+            <div class="sidebar__user-text">
+              <strong>${state.traineeName}</strong>
+              <small>${roleText}</small>
+            </div>
+            <a href="index.html" class="sidebar__logout" aria-label="تسجيل الخروج" title="تسجيل الخروج">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+            </a>
+          </div>
+          <div class="sidebar__version">الإصدار 1.5 · المرحلة الأولى · نموذج تفاعلي</div>
+        `;
+
+        const appMain = document.createElement('div');
+        appMain.className = 'app-main';
+
+        const topbar = document.createElement('header');
+        topbar.className = 'topbar';
+        topbar.setAttribute('data-no-tts', 'true');
+        topbar.innerHTML = `
+          <button type="button" class="topbar__menu" data-toggle-nav aria-label="فتح القائمة" aria-controls="app-sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <nav class="crumbs" id="app-crumbs" aria-label="مسار التصفح">${this._renderCrumbsHTML(crumbs)}</nav>
+          <div class="topbar__spacer"></div>
+          <div class="topbar__actions">
+            <span class="demo-pill">نموذج تفاعلي · المرحلة الأولى</span>
+            ${this._guideBtnMarkup()}
+            ${this._a11yBtnMarkup()}
+            ${this._themeToggleMarkup()}
+            <div class="topbar__user">
+              <div class="sidebar__avatar" style="width:32px;height:32px;font-size:0.78rem;">${initial}</div>
+              <div class="topbar__user-text">
+                <strong>${state.traineeName}</strong>
+                <small>${roleText}</small>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const footer = document.createElement('footer');
+        footer.className = 'app-footer';
+        footer.setAttribute('data-no-tts', 'true');
+        footer.innerHTML = `
+          <span>© 2026 منصة <strong>تمايز</strong> — برنامج تدريبي في التربية الخاصة (نموذج العرض البحثي).</span>
+          <div class="app-footer__links">
+            <a href="#guide" data-open-guide>دليل العرض</a>
+            <a href="#a11y" data-open-a11y>إعدادات العرض</a>
+            <a href="researcher.html">لوحة الباحث</a>
+          </div>
+        `;
+
+        headerHost.parentNode.insertBefore(overlay, headerHost);
+        headerHost.parentNode.insertBefore(appShell, headerHost);
+
+        appShell.appendChild(sidebar);
+        appShell.appendChild(appMain);
+        appMain.appendChild(topbar);
+        appMain.appendChild(mainEl);
+        appMain.appendChild(footer);
+
+        headerHost.remove();
+        if (footerHost) footerHost.remove();
+      }
     } else if (!document.querySelector('.login-floating-tools')) {
       document.body.insertAdjacentHTML(
         'afterbegin',
         `<div class="login-floating-tools" data-no-tts>${this._guideBtnMarkup()}${this._a11yBtnMarkup()}${this._themeToggleMarkup('login-theme-toggle')}</div>`
       );
-    }
-
-    const footerHost = document.getElementById('app-footer');
-    if (footerHost) {
-      footerHost.innerHTML = `
-        <footer class="site-footer">
-          <div class="container footer-inner">
-            <div>© 2026 منصة <strong>تمايز</strong> — برنامج تدريبي في التربية الخاصة (نموذج استعراض الرحلة التعليمية)</div>
-            <div style="display:flex; gap:14px; flex-wrap:wrap;">
-              <a href="#guide" data-open-guide style="text-decoration:underline;">دليل العرض</a>
-              <a href="#a11y" data-open-a11y style="text-decoration:underline;">إعدادات العرض</a>
-              <a href="researcher.html" style="text-decoration:underline;">لوحة الباحث</a>
-            </div>
-          </div>
-        </footer>
-      `;
     }
 
     this._mountOverlays();
@@ -879,6 +1117,10 @@ window.Tamayuz = {
         '.demo-dock',
         '.site-header',
         '.site-footer',
+        '.sidebar',
+        '.topbar',
+        '.app-footer',
+        '.toc-card',
         '.lesson-jump-bar',
         '.stepper-link',
         '.btn',

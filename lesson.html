@@ -17,43 +17,56 @@
   <main class="main-content">
     <div class="container">
       <div class="lesson-layout" id="lesson-layout">
-        <!-- Right Sidebar: Course Outline -->
-        <aside class="unit-sidebar lesson-aside" aria-label="محاور الوحدة الثانية">
-          <div class="sidebar-title">
-            <h3>الوحدة الثانية</h3>
-            <a href="unit.html" style="font-size:0.8rem; color:var(--teal-main); font-weight:700;">نظرة عامة</a>
-          </div>
-          <ul class="lesson-stepper" id="lesson-outline"></ul>
-
-          <!-- Auto-saving Lesson Notes Widget -->
-          <div class="notes-card" data-no-tts>
-            <h4>📝 ملاحظاتي على هذا المحور</h4>
-            <textarea class="notes-area" id="lesson-notes-area" placeholder="دوّني هنا أفكاراً أو أسئلة أو تطبيقات صفية..." aria-label="ملاحظاتي على المحور"></textarea>
-            <div class="notes-foot">
-              <span class="notes-status" id="lesson-notes-status">✓ تُحفظ تلقائياً على جهازك</span>
-              <button type="button" class="btn btn-ghost btn-sm" id="lesson-notes-clear">مسح</button>
+        <!-- Main Interactive Lesson Column (RTL Right / Start) -->
+        <div class="lesson-main">
+          <!-- Mockup3-style Lesson Header -->
+          <header class="lesson-head">
+            <div class="lesson-head__top">
+              <div class="lesson-head__eyebrow">
+                <span class="m3-kicker" id="lesson-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  <span id="lesson-badge-text">الوحدة الثانية • المحور 1 من 8</span>
+                </span>
+                <span id="lesson-tags" style="display:contents;" data-no-tts></span>
+                <span class="m3-chip-done" id="lesson-done-chip" style="display:none;" data-no-tts>✓ محور مكتمل</span>
+              </div>
+              <div class="lesson-head__actions" data-no-tts>
+                <button type="button" class="btn btn-outline btn-sm" id="theater-toggle">وضع التركيز الكامل</button>
+                <a href="quiz.html?mode=unit2" class="btn btn-amber btn-sm">اختبار الوحدة</a>
+              </div>
             </div>
-          </div>
-        </aside>
 
-        <!-- Main Interactive Lesson Canvas -->
-        <article class="lesson-canvas">
-          <div class="lesson-topbar" style="padding-bottom:10px; margin-bottom:0; border-bottom:none;">
-            <div>
-              <span class="badge badge-mint" id="lesson-badge">الوحدة الثانية • المحور 1 من 8</span>
-              <h1 id="lesson-title" style="margin:6px 0 0; font-size:1.65rem; color:var(--teal-dark);">صعوبات التعلم (Learning Disabilities)</h1>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-ghost btn-sm" id="theater-toggle">وضع التركيز الكامل</button>
-              <a href="quiz.html?mode=unit2" class="btn btn-amber btn-sm">اختبار الوحدة</a>
-            </div>
-          </div>
+            <h1 id="lesson-title">صعوبات التعلم (Learning Disabilities)</h1>
+            <p class="lesson-head__sub" id="lesson-subtitle">فهم الأساس العصبي لصعوبات التعلم، ونموذج الاستجابة للتدخل (RTI)، واستراتيجيات الدعم الصفي الدامج.</p>
 
-          <!-- Dynamic Lesson Header Metadata Strip -->
-          <div class="lesson-head-meta" id="lesson-head-meta" aria-label="بيانات المحور" data-no-tts></div>
+            <!-- Dynamic Lesson Header Metadata Strip -->
+            <div class="lesson-head-meta" id="lesson-head-meta" aria-label="بيانات المحور" data-no-tts></div>
+          </header>
+
+          <!-- Cozy Dark-Emerald Cover Banner (Mockup3 Style) -->
+          <section class="lesson-cover" id="lesson-cover" aria-label="مقدمة المحور" data-no-tts>
+            <div class="lesson-cover__art" aria-hidden="true">
+              <svg viewBox="0 0 420 420" fill="none">
+                <circle cx="250" cy="230" r="176" stroke="rgba(246,241,231,.15)" stroke-width="1.2"/>
+                <circle cx="250" cy="230" r="130" stroke="rgba(246,241,231,.13)" stroke-width="1.2"/>
+                <circle cx="250" cy="230" r="84" fill="rgba(237,178,86,.20)"/>
+                <circle cx="322" cy="172" r="56" fill="rgba(210,101,63,.36)" style="mix-blend-mode:screen"/>
+                <circle cx="186" cy="286" r="48" fill="rgba(116,183,196,.32)" style="mix-blend-mode:screen"/>
+                <circle cx="250" cy="230" r="19" fill="rgba(246,241,231,.8)"/>
+                <path d="M34 332 C 118 300, 176 362, 250 332 S 372 302, 424 332" stroke="rgba(246,241,231,.22)" stroke-width="1.4"/>
+                <path d="M34 362 C 118 330, 176 392, 250 362 S 372 332, 424 362" stroke="rgba(246,241,231,.11)" stroke-width="1.4"/>
+              </svg>
+            </div>
+            <span class="lesson-cover__label" id="lesson-cover-label">المحور الأول · تأسيس</span>
+            <h2 id="lesson-cover-title">كيف ننظر إلى اختلاف المعالجة داخل الصف؟</h2>
+            <p id="lesson-cover-text">صعوبات التعلم لا تعني انخفاض الذكاء؛ بل اختلافاً عصبياً في معالجة المعلومات يفتح الباب لتدخلات صفية مدروسة.</p>
+          </section>
 
           <!-- Per-Lesson Audiobook Player (Google Text-to-Speech) -->
           <section id="lesson-audiobook" data-no-tts></section>
+
+          <!-- Warm Ivory Lesson Article Card -->
+          <article class="lesson-canvas">
 
           <!-- LESSON 1: Learning Disabilities (Real Unit 2 Content) -->
           <div id="topic-ld">
@@ -532,6 +545,66 @@
             </div>
           </div>
         </article>
+        </div>
+
+        <!-- Sticky Left Lesson Aside (Mockup3 3-Card Stack + Collapsible Unit Stepper) -->
+        <aside class="lesson-aside" aria-label="أدوات ومحتويات الدرس" data-no-tts>
+          <!-- Card 1: Table of Contents -->
+          <nav class="aside-card toc-card" aria-label="محتويات الدرس">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              محتويات الدرس
+            </h3>
+            <div class="toc-list" id="lesson-toc"></div>
+          </nav>
+
+          <!-- Card 2: Lesson & Unit Progress -->
+          <div class="aside-card">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              تقدّمك في الدرس
+            </h3>
+            <div class="aside-progress">
+              <div class="m3-ring" id="aside-progress-ring" style="--value:0">
+                <span class="m3-ring__num" id="aside-progress-pct">0%</span>
+              </div>
+              <p id="aside-progress-desc">أنجزت 0 من 9 محاور في هذه الوحدة.</p>
+            </div>
+            <div class="aside-card__stats">
+              <div class="aside-stat"><span>زمن قراءة الدرس</span><strong id="aside-stat-min">12 دقيقة</strong></div>
+              <div class="aside-stat"><span>محاور الدرس</span><strong id="aside-stat-sec">7 محاور</strong></div>
+              <div class="aside-stat"><span>أنشطة التحقّق</span><strong id="aside-stat-kc">1 نشاط</strong></div>
+            </div>
+            <a href="unit.html" class="btn btn-ghost btn-sm btn-block">العودة إلى الوحدة الثانية</a>
+          </div>
+
+          <!-- Card 3: Auto-saving Lesson Notes -->
+          <div class="aside-card">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              ملاحظاتي على الدرس
+            </h3>
+            <textarea class="notes-area" id="lesson-notes-area" placeholder="دوّني هنا أفكاراً أو أسئلة أو تطبيقات صفية..." aria-label="ملاحظاتي على الدرس"></textarea>
+            <div class="notes-foot">
+              <span class="notes-status" id="lesson-notes-status">✓ تُحفظ تلقائياً على جهازك</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="lesson-notes-clear">مسح</button>
+            </div>
+          </div>
+
+          <!-- Card 4: Collapsible Unit 2 Topics Switcher -->
+          <div class="aside-card">
+            <details class="aside-topics-details">
+              <summary>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                  محاور الوحدة الثانية
+                </span>
+                <span class="sidebar-nav__badge sidebar-nav__badge--soft">9 محاور</span>
+              </summary>
+              <ul class="lesson-stepper" id="lesson-outline"></ul>
+            </details>
+          </div>
+        </aside>
       </div>
     </div>
   </main>
@@ -552,11 +625,106 @@
     const currentTopic = topics[topicIdx] || topics[0];
     const activeTopic = currentTopic ? currentTopic.id : 'ld';
 
-    // Update page header & title
+    const TOPIC_COVERS = {
+      ld: {
+        subtitle: 'من فهم الأساس العصبي لاختلاف المعالجة إلى نموذج الاستجابة للتدخل (RTI) والدعم الصفي.',
+        tags: ['مفاهيم أساسية', 'نموذج RTI'],
+        coverLabel: 'المحور الأول · تأسيس',
+        coverTitle: 'كيف ننظر إلى اختلاف المعالجة داخل الصف؟',
+        coverText: 'صعوبات التعلم لا تعني انخفاض الذكاء؛ بل اختلافاً عصبياً في معالجة المعلومات يتطلب تدريباً صريحاً وتدخلاً متدرجاً.'
+      },
+      adhd: {
+        subtitle: 'أنماط فرط الحركة وتشتت الانتباه، معايير التشخيص DSM-5، والتدخلات الصفية والسلوكية المتكاملة.',
+        tags: ['اضطرابات نمائية', 'DSM-5'],
+        coverLabel: 'المحور الثاني · الانتباه والسلوك',
+        coverTitle: 'فهم الانتباه التنفيذي وتوجيه الطاقة الصفية',
+        coverText: 'دعم الطالب ذي ADHD يبدأ بتنظيم البيئة الصفية، وتقسيم المهام، وتعزيز التنظيم الذاتي بدلاً من اللوم.'
+      },
+      ebd: {
+        subtitle: 'التمييز بين السلوكيات الداخلية والخارجية، وتحليل وظيفة السلوك (FBA) لبناء سلوك بديل آمن.',
+        tags: ['الدعم السلوكي', 'نموذج FBA'],
+        coverLabel: 'المحور الثالث · السلوك والانفعال',
+        coverTitle: 'وراء كل سلوك رسالة ووظيفة يمكن فهمها',
+        coverText: 'التقييم الوظيفي للسلوك (ABC) يحوّل التحدي السلوكي من ردة فعل عقابية إلى خطة دعم إيجابي هادفة.'
+      },
+      comm: {
+        subtitle: 'مراحل إنتاج الكلام في نموذج ليفيلت، واضطرابات اللغة والنطق، ووسائل التواصل المعزز والبديل (AAC).',
+        tags: ['اللغة والتواصل', 'وسائل AAC'],
+        coverLabel: 'المحور الرابع · التواصل واللغة',
+        coverTitle: 'إتاحة صوت لكل متعلم عبر التواصل الشامل',
+        coverText: 'وسائل التواصل المعزز والبديل لا تعيق تطور الكلام المنطوق، بل تخفف الإحباط وتفتح أبواب المشاركة الصفية.'
+      },
+      dhh: {
+        subtitle: 'فهم درجات الفقد السمعي، وقاعدة التدخل المبكر 1-3-6، وتهيئة البيئة السمعية والبصرية الدامجة.',
+        tags: ['الإعاقات الحسية', 'نظام 1-3-6'],
+        coverLabel: 'المحور الخامس · الدعم السمعي',
+        coverTitle: 'التدخل المبكر والوصول السمعي والبصري المتكافئ',
+        coverText: 'الكشف المبكر وتقليل الضوضاء الصفية وتوظيف الإشارات البصرية تصنع فارقاً جوهرياً في تحصيل الطالب.'
+      },
+      vi: {
+        subtitle: 'تكييف المواد التعليمية للطلاب ذوي الإعاقة البصرية، وتوظيف المنهج الموسع (ECC) لتعزيز الاستقلالية.',
+        tags: ['الإعاقات الحسية', 'المنهج الموسع ECC'],
+        coverLabel: 'المحور السادس · الوصول البصري',
+        coverTitle: 'توسيع آفاق التعلم عبر التقنيات المساندة والمنهج الموسع',
+        coverText: 'إلى جانب برايل والوسائل اللمسية والسمعية، يبني المنهج الموسع مهارات التوجيه والحركة والاستقلالية اليومية.'
+      },
+      asd: {
+        subtitle: 'خصائص طيف التوحد ومستويات الدعم وفق DSM-5، والممارسات القائمة على الأدلة (EBP) في التعليم الدامج.',
+        tags: ['اضطرابات نمائية', 'ممارسات EBP'],
+        coverLabel: 'المحور السابع · طيف التوحد',
+        coverTitle: 'بيئة منظمة وبصرية تحترم التنوع العصبي',
+        coverText: 'الجداول البصرية والتهيئة المسبقة للانتقالات والتدخلات المثبتة علمياً تدعم التواصل والاندماج بثقة.'
+      },
+      smd: {
+        subtitle: 'تخطيط الخدمات الفردية متعددة التخصصات، وتصميم الانتقال نحو الرشد المدعوم والمشاركة المجتمعية.',
+        tags: ['دعم مكثف', 'الرشد المدعوم'],
+        coverLabel: 'المحور الثامن · الدعم المكثف',
+        coverTitle: 'التركيز على القدرات وجودة الحياة والمشاركة المجتمعية',
+        coverText: 'التخطيط المتمركز حول الشخص والعمل التكاملي للفريق يحقق أقصى قدر من الاستقلالية والانتماء.'
+      },
+      summary: {
+        subtitle: 'خلاصة تكاملية لفئات التربية الخاصة مع مكتبة مراجع علمية كاملة وقابلة للبحث (109 مرجعاً).',
+        tags: ['مراجعة شاملة', '109 مرجعاً'],
+        coverLabel: 'خاتمة الوحدة الثانية',
+        coverTitle: 'من الفهم النظري إلى ممارسة صفية دامجة وموثّقة',
+        coverText: 'استعرضي الروابط بين الفئات الثماني واستفيدي من قائمة المراجع الأكاديمية المعتمدة في المشروع.'
+      }
+    };
+
+    // Update page header, cover, breadcrumbs & title
     if (currentTopic) {
       document.title = `${currentTopic.num}: ${currentTopic.shortTitle} | منصة تمايز`;
-      document.getElementById('lesson-badge').textContent = currentTopic.badge;
+      const badgeTextEl = document.getElementById('lesson-badge-text');
+      if (badgeTextEl) badgeTextEl.textContent = currentTopic.badge;
       document.getElementById('lesson-title').textContent = currentTopic.title;
+
+      const coverMeta = TOPIC_COVERS[activeTopic] || TOPIC_COVERS.ld;
+      const subEl = document.getElementById('lesson-subtitle');
+      const tagsEl = document.getElementById('lesson-tags');
+      const doneChip = document.getElementById('lesson-done-chip');
+      if (subEl) subEl.textContent = coverMeta.subtitle;
+      if (tagsEl) {
+        tagsEl.innerHTML = coverMeta.tags.map(t => `<span class="m3-tag">${t}</span>`).join('');
+      }
+      if (doneChip) {
+        const isDone = (Tamayuz.getState().unit2LessonsDone || []).includes(activeTopic);
+        doneChip.style.display = isDone ? 'inline-flex' : 'none';
+      }
+
+      const covLbl = document.getElementById('lesson-cover-label');
+      const covTitle = document.getElementById('lesson-cover-title');
+      const covText = document.getElementById('lesson-cover-text');
+      if (covLbl) covLbl.textContent = coverMeta.coverLabel;
+      if (covTitle) covTitle.textContent = coverMeta.coverTitle;
+      if (covText) covText.textContent = coverMeta.coverText;
+
+      if (window.Tamayuz && typeof window.Tamayuz.setBreadcrumbs === 'function') {
+        Tamayuz.setBreadcrumbs([
+          { label: 'الرئيسية', href: 'dashboard.html' },
+          { label: 'الوحدة الثانية', href: 'unit.html' },
+          { label: currentTopic.shortTitle }
+        ]);
+      }
     }
 
     // Previous topic button
@@ -745,7 +913,44 @@
         <span class="lesson-head-meta__item">${iconVideo}<span>${mediaParts.join(' · ')}</span></span>
         <span class="lesson-head-meta__item">${iconRefresh}<span>${dateStr}</span></span>
       `;
+
+      // Populate Aside Progress Ring & Lesson Stats Card (Mockup3 style)
+      const st = Tamayuz.getState();
+      const doneArr = st.unit2LessonsDone || [];
+      const doneCount = topics.filter(t => doneArr.includes(t.id)).length;
+      const totalSteps = topics.length + 1; // 9 topics + unit quiz
+      const completedSteps = doneCount + (st.unit2QuizPassed ? 1 : 0);
+      const unitPct = st.unit2QuizPassed ? 100 : Math.round((completedSteps / Math.max(1, totalSteps)) * 100);
+
+      const ringEl = document.getElementById('aside-progress-ring');
+      const ringPctEl = document.getElementById('aside-progress-pct');
+      const ringDescEl = document.getElementById('aside-progress-desc');
+      if (ringEl) ringEl.style.setProperty('--value', String(unitPct));
+      if (ringPctEl) ringPctEl.textContent = unitPct + '%';
+      if (ringDescEl) {
+        ringDescEl.textContent = st.unit2QuizPassed
+          ? 'أتممتِ جميع محاور الوحدة الثانية واجتزتِ اختبارها القصير.'
+          : `أنجزتِ ${doneCount} من ${topics.length} محاور في هذه الوحدة.`;
+      }
+
+      const statMin = document.getElementById('aside-stat-min');
+      const statSec = document.getElementById('aside-stat-sec');
+      const statKc = document.getElementById('aside-stat-kc');
+      if (statMin) statMin.textContent = `${minutes} دقيقة`;
+      if (statSec) statSec.textContent = `${sectionCount} محاور`;
+      if (statKc) statKc.textContent = checkLabel;
     })();
+
+    // Populate Vertical Table of Contents in Aside from Active Jump Bar
+    const tocListEl = document.getElementById('lesson-toc');
+    if (tocListEl && activeJumpBar) {
+      const pills = Array.from(activeJumpBar.querySelectorAll('a.jump-pill'));
+      tocListEl.innerHTML = pills.map((p, idx) => {
+        const href = p.getAttribute('href') || '#';
+        const label = (p.textContent || '').replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF✓]+\s*/u, '').trim();
+        return `<a href="${href}" class="toc-link ${idx === 0 ? 'is-active' : ''}">${label}</a>`;
+      }).join('');
+    }
 
     // Auto-saving Per-Topic Lesson Notes
     const notesArea = document.getElementById('lesson-notes-area');
@@ -977,7 +1182,7 @@
       el.addEventListener('click', () => selectRtiTier(el.dataset.tier));
     });
 
-    // Reading Progress Bar & Active Jump Pill Tracking
+    // Reading Progress Bar & Active Jump Pill + Aside TOC Tracking
     const progressFill = document.getElementById('reading-progress-fill');
 
     function updateScrollProgress() {
@@ -990,11 +1195,16 @@
       let current = secIds[0];
       secIds.forEach(id => {
         const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 130) current = id;
+        if (el && el.getBoundingClientRect().top <= 140) current = id;
       });
       activeJumpBar.querySelectorAll('.jump-pill').forEach(p =>
         p.classList.toggle('active', p.getAttribute('href') === '#' + current)
       );
+      if (tocListEl) {
+        tocListEl.querySelectorAll('.toc-link').forEach(a =>
+          a.classList.toggle('is-active', a.getAttribute('href') === '#' + current)
+        );
+      }
     }
 
     window.addEventListener('scroll', updateScrollProgress, { passive: true });
