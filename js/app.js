@@ -1096,7 +1096,7 @@ window.Tamayuz = {
     el.dataset.speakWord = word;
     el.setAttribute('aria-label', `استمع لنطق ${word}`);
     el.setAttribute('aria-pressed', 'false');
-    el.setAttribute('title', `نطق ${word} عبر Google Text-to-Speech`);
+    el.setAttribute('title', `استمع لنطق ${word}`);
     el.innerHTML = this._speakerSvgMarkup();
     return el;
   },

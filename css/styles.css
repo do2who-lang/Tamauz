@@ -3774,12 +3774,6 @@ h2 .en-speak-btn svg {
   color: var(--teal-dark);
 }
 
-.ab-pill-engine {
-  background: rgba(27, 79, 85, 0.08);
-  color: var(--teal-main);
-  font-weight: 600;
-}
-
 .ab-duration-tag {
   font-size: 0.78rem;
   font-weight: 700;
@@ -4290,11 +4284,6 @@ h2 .en-speak-btn svg {
 [data-theme="dark"] .ab-pill-amber {
   background: var(--amber-soft);
   color: var(--amber-hover);
-}
-
-[data-theme="dark"] .ab-pill-engine {
-  background: rgba(136, 212, 204, 0.14);
-  color: var(--teal-dark);
 }
 
 [data-theme="dark"] .ab-player-bar,

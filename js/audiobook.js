@@ -1046,7 +1046,6 @@
           <div>
             <div class="ab-eyebrow-row">
               <span class="ab-pill ab-pill-amber">الكتاب الصوتي • ${labelEsc}</span>
-              <span class="ab-pill ab-pill-engine" data-ab-engine>Google Text-to-Speech</span>
               <span class="ab-duration-tag">${chapters.length} فصول • ${formatTotalDuration(totalSec)}</span>
             </div>
             <h2 class="ab-heading">استمع إلى ${labelEsc} ككتاب صوتي متكامل</h2>
@@ -1148,7 +1147,6 @@
       counter: host.querySelector('[data-ab-counter]'),
       sectionLabel: host.querySelector('[data-ab-section-label]'),
       caption: host.querySelector('[data-ab-caption]'),
-      enginePill: host.querySelector('[data-ab-engine]'),
       eq: host.querySelector('[data-ab-eq]'),
       speedBtns: Array.from(host.querySelectorAll('[data-ab-speed]')),
       chapterItems: Array.from(host.querySelectorAll('[data-ab-chapter]'))
@@ -1173,11 +1171,6 @@
           isPlaying ? 'إيقاف مؤقت للكتاب الصوتي' : 'تشغيل الكتاب الصوتي'
         );
         els.eq.classList.toggle('is-active', isPlaying);
-
-        els.enginePill.textContent =
-          snap.engineSource === 'google'
-            ? 'Google Text-to-Speech'
-            : 'صوت المتصفح العربي (بديل)';
 
         if (snap.chapter) {
           els.nowChapter.textContent = `${snap.chapter.num}: ${snap.chapter.shortTitle}`;
@@ -1303,7 +1296,6 @@
           <div class="ab-lesson-meta">
             <div class="ab-eyebrow-row">
               <span class="ab-pill ab-pill-mint">${ICONS.headphones} استمع للمحور ككتاب صوتي</span>
-              <span class="ab-pill ab-pill-engine" data-ab-engine>Google TTS</span>
               <span class="ab-duration-tag">⏱ ${formatDuration(chapter.estSeconds)}</span>
             </div>
             <div class="ab-lesson-sub" data-ab-section-label>جاهز للاستماع — ${escapeHtml(chapter.shortTitle)}</div>
@@ -1377,7 +1369,6 @@
       counter: host.querySelector('[data-ab-counter]'),
       sectionLabel: host.querySelector('[data-ab-section-label]'),
       caption: host.querySelector('[data-ab-caption]'),
-      enginePill: host.querySelector('[data-ab-engine]'),
       eq: host.querySelector('[data-ab-eq]'),
       speedBtns: Array.from(host.querySelectorAll('[data-ab-speed]')),
       secPills: Array.from(host.querySelectorAll('[data-ab-sec]'))
@@ -1403,9 +1394,6 @@
           isPlaying ? 'إيقاف مؤقت للاستماع' : 'تشغيل الكتاب الصوتي للمحور'
         );
         els.eq.classList.toggle('is-active', isPlaying);
-
-        els.enginePill.textContent =
-          snap.engineSource === 'google' ? 'Google TTS' : 'صوت المتصفح';
 
         els.progressFill.style.width = `${snap.percent}%`;
         els.scrub.setAttribute('aria-valuenow', String(snap.percent));
