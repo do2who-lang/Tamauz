@@ -2,7 +2,7 @@
    منصة تمايز (Tamayuz) — النظام البصري وتصميم الواجهات RTL
    ========================================================== */
 
-@import url('fonts.css');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
 
 :root {
   color-scheme: light;
@@ -59,9 +59,9 @@
   --line-2: #d4c6ae;
   --focus: #b4552f;
   --focus-halo: rgba(210, 101, 63, 0.32);
-  --font-display: 'Alexandria', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
-  --font-body: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
-  --font-latin: 'Space Grotesk', 'IBM Plex Sans Arabic', ui-monospace, monospace;
+  --font-display: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+  --font-body: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+  --font-latin: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
   --shadow-xs: 0 1px 2px rgba(18, 50, 43, 0.05);
   --shadow-sm: 0 2px 8px -2px rgba(18, 50, 43, 0.08), 0 10px 26px -18px rgba(18, 50, 43, 0.2);
   --shadow-md: 0 4px 14px -4px rgba(18, 50, 43, 0.1), 0 26px 50px -30px rgba(18, 50, 43, 0.28);
@@ -269,7 +269,7 @@ a {
   text-decoration: none;
 }
 
-button, input, select {
+button, input, select, textarea {
   font-family: inherit;
 }
 
